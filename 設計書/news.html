@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>News | Indie Band</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#17cfb0",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#11211e",
+                        "off-white": "#f9f8f4",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f9f8f4;
+        }
+        .gothic-heading {
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="bg-off-white text-[#11211e] antialiased">
+<!-- Top Navigation Bar -->
+<header class="border-b border-[#11211e]/10 px-6 py-6 md:px-12">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">blur_on</span>
+<h1 class="text-xl gothic-heading tracking-tighter">INDIE BAND</h1>
+</div>
+<nav class="hidden md:flex gap-10">
+<a class="text-sm gothic-heading hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm gothic-heading text-primary border-b-2 border-primary" href="#">News</a>
+<a class="text-sm gothic-heading hover:text-primary transition-colors" href="#">Tour</a>
+<a class="text-sm gothic-heading hover:text-primary transition-colors" href="#">Store</a>
+<a class="text-sm gothic-heading hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">music_note</span></a>
+<a class="hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">podcasts</span></a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-4xl mx-auto px-6 py-20">
+<!-- Header Section -->
+<div class="mb-24">
+<h2 class="text-7xl md:text-9xl gothic-heading leading-none">News</h2>
+<div class="mt-8 flex items-center gap-4">
+<div class="h-[2px] w-24 bg-primary"></div>
+<p class="text-lg font-medium opacity-60">Latest updates from the studio and the road.</p>
+</div>
+</div>
+<!-- News List -->
+<div class="space-y-0">
+<!-- News Entry 1 -->
+<article class="group border-t border-[#11211e]/10 py-16 flex flex-col md:grid md:grid-cols-12 gap-8">
+<div class="md:col-span-3">
+<span class="text-sm gothic-heading text-primary">May 20, 2024</span>
+</div>
+<div class="md:col-span-9">
+<h3 class="text-3xl md:text-4xl gothic-heading mb-6 group-hover:text-primary transition-colors cursor-pointer">
+                        European Autumn Tour Dates Revealed
+                    </h3>
+<p class="text-lg leading-relaxed mb-8 opacity-80">
+                        We are thrilled to announce a 15-date headline tour across Europe this coming October and November. Starting in Berlin and ending at London's Brixton Academy, we'll be bringing a completely new stage production and debuting songs from our upcoming third record. Tickets go on sale this Friday at 10 AM local time.
+                    </p>
+<a class="inline-flex items-center gap-2 gothic-heading text-sm text-primary hover:gap-4 transition-all" href="#">
+                        Read Full Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- News Entry 2 -->
+<article class="group border-t border-[#11211e]/10 py-16 flex flex-col md:grid md:grid-cols-12 gap-8">
+<div class="md:col-span-3">
+<span class="text-sm gothic-heading text-primary">April 15, 2024</span>
+</div>
+<div class="md:col-span-9">
+<h3 class="text-3xl md:text-4xl gothic-heading mb-6 group-hover:text-primary transition-colors cursor-pointer">
+                        New Single 'Echoes in the Hall' Out Now
+                    </h3>
+<div class="mb-8 overflow-hidden bg-background-light aspect-video relative">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-700" data-alt="Blurred aesthetic photo of a band performing on stage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyIdRsrnTMccQReEHVIqygFZkzLpPeuGdie9B6rB662mlRGEUKSzwMNVi3Chzy6YSMsj5WE4HyYTu_lMHOSJGbECGrU_PJfMZn4Uqpv1_Mt6vYRVJh7PMTPKDSpWaWNWdCCmKlUnblmFnPxI1XZfymbgaXk-7RdDjHNah4hKXEapLpxxj1uo4ihkTzyyrpwS5zEPjRFiDEGr4IfMOLcRDByI66V_eO5W8t-1qO4mOBvRpzAEIBgKaOddl773Sk74EE8J2hodxEW1Y"/>
+</div>
+<p class="text-lg leading-relaxed mb-8 opacity-80">
+                        Our new single is finally here. Produced by Martha Riley and recorded at The Echo Chamber in Seattle, it's a song about the spaces we leave behind. You can stream it now on all platforms or watch the official music video directed by Sam Veda.
+                    </p>
+<div class="flex gap-6">
+<a class="inline-flex items-center gap-2 gothic-heading text-sm text-primary" href="#">Listen Now</a>
+<a class="inline-flex items-center gap-2 gothic-heading text-sm opacity-60 hover:opacity-100" href="#">Watch Video</a>
+</div>
+</div>
+</article>
+<!-- News Entry 3 -->
+<article class="group border-t border-[#11211e]/10 py-16 flex flex-col md:grid md:grid-cols-12 gap-8">
+<div class="md:col-span-3">
+<span class="text-sm gothic-heading text-primary">March 22, 2024</span>
+</div>
+<div class="md:col-span-9">
+<h3 class="text-3xl md:text-4xl gothic-heading mb-6 group-hover:text-primary transition-colors cursor-pointer">
+                        Limited Edition Vinyl Re-issue
+                    </h3>
+<p class="text-lg leading-relaxed mb-8 opacity-80">
+                        The debut self-titled EP is getting its first vinyl press in five years. We've opted for a 'Static Gray' marbled 180g heavyweight vinyl, limited to 500 hand-numbered copies. Available exclusively through our webstore.
+                    </p>
+<a class="inline-flex items-center gap-2 gothic-heading text-sm text-primary hover:gap-4 transition-all" href="#">
+                        Pre-order Store <span class="material-symbols-outlined text-sm">shopping_cart</span>
+</a>
+</div>
+</article>
+<!-- News Entry 4 -->
+<article class="group border-t border-b border-[#11211e]/10 py-16 flex flex-col md:grid md:grid-cols-12 gap-8">
+<div class="md:col-span-3">
+<span class="text-sm gothic-heading text-primary">February 10, 2024</span>
+</div>
+<div class="md:col-span-9">
+<h3 class="text-3xl md:text-4xl gothic-heading mb-6 group-hover:text-primary transition-colors cursor-pointer">
+                        Studio Update: Day 45
+                    </h3>
+<p class="text-lg leading-relaxed mb-8 opacity-80">
+                        Drum tracking is complete. We've spent the last week experimenting with tape loops and analog synths. The vibe is significantly heavier than anything we've done before. Looking forward to sharing this sonic evolution with you all soon.
+                    </p>
+<div class="flex gap-4">
+<div class="w-1/3 aspect-square bg-[#11211e]/5">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="Close up of an analog recording studio desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQEJgt2Yk3faccnQNsQ4O898GVN4Xx_76v-LLkY5GyKTidBh2wx1CLX1sMC_g-KxlNPh-dFNN_OQK32bRQF3tOYrns7mc_OCBgYuP_fzIJrAPKFO9JB-ATdhR4IPPA-yrZK_sJYDNO138DAI6uELIslzLHI_ioYS_Dnko38Srp0kpSMqKX9UaQff_viGaQxH-i6CKN-WFdZxUWCq3lGlLwZNiWG7YjBQJN7KWYDLUks-VJgiwAvWbAISFJh7HeSnYe9s_lbY2UejU"/>
+</div>
+<div class="w-1/3 aspect-square bg-[#11211e]/5">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="Microphone in a dark recording studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjy9V1WsnA83ugmrVs4uqsDTg_UpmkyQontqTNk6AOqglPMiYANfopgh2NlnqXOjvjQ3LoPWEb5gumcNyar7TnSgwWX29S748cUKXv6yPyvtKnuczkp3nFzMcrETcJdQzRhpbRA0u2dDQGjl5zLLqUgOggTW23vXw5wtN5dQt9ETbewCOSrf1OXlRNTFvss9_HzKnxavyg8Zg0h8FF4G-LEzbQSau7zDeN1WvUXcDJ-gQh5iDISEAccOxCrbuZfYa3y1S5C-Q4IOA"/>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-20 flex justify-between items-center">
+<button class="opacity-30 cursor-not-allowed inline-flex items-center gap-2 gothic-heading text-sm">
+<span class="material-symbols-outlined text-sm">west</span> Previous
+            </button>
+<div class="flex gap-4">
+<span class="text-primary gothic-heading">01</span>
+<span class="opacity-40 gothic-heading">02</span>
+<span class="opacity-40 gothic-heading">03</span>
+</div>
+<button class="hover:text-primary inline-flex items-center gap-2 gothic-heading text-sm transition-colors">
+                Next <span class="material-symbols-outlined text-sm">east</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-32 border-t border-[#11211e]/10 py-16 px-6 md:px-12">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-sm gothic-heading opacity-40">
+                © 2024 Indie Band. All Rights Reserved.
+            </div>
+<div class="flex gap-8">
+<a class="text-sm gothic-heading hover:text-primary transition-colors" href="#">Newsletter</a>
+<a class="text-sm gothic-heading hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-sm gothic-heading hover:text-primary transition-colors" href="#">Press Kit</a>
+</div>
+<div class="flex gap-4 text-[#11211e]/40">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">share</span>
+</div>
+</div>
+</footer>
+</body></html>
