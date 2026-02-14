@@ -5,7 +5,7 @@ format: "single"
 summary: "evony 初期フェーズを象徴するシングル。繊細なピアノとビートが交差する代表曲。"
 cover: "/images/covers/first-light.svg"
 catalog: "EVNY-0001"
-youtubeUrl: "https://www.youtube.com/results?search_query=EVONY+First+Light"
+youtubeUrl: "https://www.youtube.com/results?search_query=evony+First+Light"
 ---
 
 Words & Music: evony  

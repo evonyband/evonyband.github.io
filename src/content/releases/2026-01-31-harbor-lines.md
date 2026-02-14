@@ -5,7 +5,7 @@ format: "single"
 summary: "夜の港町を描いた最新シングル。柔らかなシンセとギターで、静かな推進力を持った一曲。"
 cover: "/images/covers/harbor-lines.svg"
 catalog: "EVNY-0002"
-youtubeUrl: "https://www.youtube.com/results?search_query=EVONY+Harbor+Lines"
+youtubeUrl: "https://www.youtube.com/results?search_query=evony+Harbor+Lines"
 ---
 
 Words & Music: evony  

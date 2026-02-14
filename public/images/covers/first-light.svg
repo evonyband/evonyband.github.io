@@ -8,6 +8,6 @@
   <rect width="1200" height="1200" fill="url(#fg)"/>
   <circle cx="760" cy="420" r="280" fill="#FFF7E8" fill-opacity="0.36"/>
   <circle cx="820" cy="470" r="210" fill="#FFF7E8" fill-opacity="0.45"/>
-  <text x="90" y="170" fill="#FAF4E8" font-family="Noto Sans JP, sans-serif" font-size="86" font-weight="900">EVONY</text>
+  <text x="90" y="170" fill="#FAF4E8" font-family="Noto Sans JP, sans-serif" font-size="86" font-weight="900">evony</text>
   <text x="90" y="280" fill="#FFFDF8" font-family="Noto Sans JP, sans-serif" font-size="118" font-weight="900">First Light</text>
 </svg>

@@ -8,6 +8,6 @@
   <rect width="1200" height="1200" fill="url(#hg)"/>
   <path d="M0 820C180 760 350 740 570 760C810 782 980 872 1200 900V1200H0V820Z" fill="#E8E0D0" fill-opacity="0.33"/>
   <path d="M0 910C200 846 360 840 570 858C820 878 980 944 1200 980V1200H0V910Z" fill="#F5EAD8" fill-opacity="0.45"/>
-  <text x="88" y="180" fill="#F6F0E2" font-family="Noto Sans JP, sans-serif" font-size="86" font-weight="900">EVONY</text>
+  <text x="88" y="180" fill="#F6F0E2" font-family="Noto Sans JP, sans-serif" font-size="86" font-weight="900">evony</text>
   <text x="88" y="280" fill="#F6F0E2" font-family="Noto Sans JP, sans-serif" font-size="118" font-weight="900">Harbor Lines</text>
 </svg>

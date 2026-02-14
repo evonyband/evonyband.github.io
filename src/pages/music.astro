@@ -27,7 +27,7 @@ const getReleaseLinks = (entry: (typeof releases)[number]) =>
 const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 ---
 
-<BaseLayout title="Music" description="EVONY releases and singles.">
+<BaseLayout title="Music" description="evony releases and singles.">
 	<div class="music-page">
 		<HomeHeader currentPath={Astro.url.pathname} />
 
@@ -35,7 +35,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 			<section class="release-section">
 				<h1>Releases</h1>
 				<p class="section-lead">
-					EVONY のリリース一覧です。新作追加時は content の更新だけで自動反映されます。
+					evony のリリース一覧です。新作追加時は content の更新だけで自動反映されます。
 				</p>
 
 				<div class="release-tabs" role="tablist" aria-label="Release categories">

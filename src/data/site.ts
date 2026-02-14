@@ -6,9 +6,9 @@ export const siteProfile = {
 };
 
 export const socialLinks = {
-	youtube: 'https://www.youtube.com/results?search_query=EVONY+official',
+	youtube: 'https://www.youtube.com/results?search_query=evony+official',
 	instagram: 'https://www.instagram.com/explore/tags/evony/',
-	x: 'https://x.com/search?q=EVONY',
+	x: 'https://x.com/search?q=evony',
 };
 
 export const utilityLinks = {

@@ -18,7 +18,7 @@ const formatDate = (date: Date) =>
 const categoryActions = {
 	Announcement: { label: 'OPEN MUSIC', href: '/music', icon: 'library_music' },
 	Studio: { label: 'WATCH CHANNEL', href: '/music', icon: 'play_circle' },
-	Message: { label: 'ABOUT EVONY', href: '/about', icon: 'person' },
+	Message: { label: 'ABOUT evony', href: '/about', icon: 'person' },
 } as const;
 
 const getAction = (category: string) =>
@@ -31,7 +31,7 @@ const getAction = (category: string) =>
 const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 ---
 
-<BaseLayout title="News" description="Latest updates from EVONY.">
+<BaseLayout title="News" description="Latest updates from evony.">
 	<div class="news-page">
 		<HomeHeader currentPath={Astro.url.pathname} />
 
@@ -40,7 +40,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 				<h1>News</h1>
 				<div class="news-subline">
 					<span class="subline-mark" aria-hidden="true"></span>
-					<p>Latest updates from EVONY.</p>
+					<p>Latest updates from evony.</p>
 				</div>
 			</section>
 
