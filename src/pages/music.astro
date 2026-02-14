@@ -1,68 +1,868 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const formatDate = (date: Date) =>
-	new Intl.DateTimeFormat('ja-JP', {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-	}).format(date);
+const albums = [
+	{
+		title: 'The Void Echoes',
+		year: '2024',
+		type: 'Studio Album',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuAQKECH2qL4F2TSWv9-nX5DDVS_FEEo9qIl49hkeVgSNxEzUa6VXr8fStv5Wbsl1R6jb9eyFwXfyy8vwL8fChsiiXAorZqgHO8QTlLk1VUu87JZkPjH2rL0R-1RHtllQS_AFtKkVh6ikw8KpWqLzrS29iOU-uxeMnDJr9HSqnlN5M4W3NQM9fSgG-GkHKzXfp45-NMFZxqGnoNi-4th6HxBCIANynm011B7HINUke8r1OJ3ZOC-JvIYhImDtTQZiuQ7ygCItkdwR90',
+		links: ['Spotify', 'Vinyl'],
+	},
+	{
+		title: 'Neon Gothic',
+		year: '2023',
+		type: 'Studio Album',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuCf-Rl5B42fS3J8xfOOy4vGkXMLSU1baBPtIy0vaM_po7oElGnHwCVF72YmzkddLjo1E1spUkB5cr9Pe1lAkL_CFvCyb9pZ2XmlQlefBxgahz3ZgKBMPV73zW56Lcf4GeXtKS0ijKO_oHsLXxctLXgUMuLiXwlN8miB_ani47yNIHu_xqqgcjVCPCcrvcaKfu339KZCyCOH8BGauI8fwtZOrtaD3-bwUT9Vki5LAOj8KPEPG945of81bhL8L7wDPMx5mIw1WzgYyG0',
+		links: ['Spotify'],
+	},
+	{
+		title: 'Static Dreams',
+		year: '2022',
+		type: 'Studio Album',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuCXI6DM2kLzIJxKtK7gq2NosP43pA0rUuL2Kpkm0SLkuv_gdd_bvVADQFdlDVdbPZG4i7lurapSQqVMCgWudCkl7uKuFjzqczFEkrjiwUTBoOEhzyE7M_t550wqLLxvnmNY-Dpb2Vq5UErqb2f8-o9cfKLA7UNN1LBuUr6C-Y2vat9SDfEstyzDCa_G8QC-tkXa7eOCwtYYC0lJE31GLESHzIR9nCXUxtNBmcNPUccfuZpgoxWT1wMmtxXc550sDJSt7lCe7zuyf1g',
+		links: [],
+	},
+	{
+		title: 'Wilder Mind',
+		year: '2021',
+		type: 'LP',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuB0SmETC7boKmctsEpsFVQCF5MDKIGAmeVN0Ym72cpUASWZCJR5rE0hzTwfxeLq3bnqVHUzDY36x4M1V625NWKkwyEb7uXywgd249c1RbRGkK-ES4JhRzQrC03PdvVeRLZpNZWBv1KdjYafPW09sbTQIjvDq29rrun_GfHG2ORn3C3hfKRkXsDt08FjINbEw-EQITqxpxTPMzLbXM53EivG6_SQ1McZOEj94yeiUO_d-LEy3ZEVNEBw2PaPSFCkggJ2Ikz_d2M-26A',
+		links: [],
+	},
+	{
+		title: 'Subliminal',
+		year: '2020',
+		type: 'LP',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuAwPpxqpITP1Fj6vGgp_bodoSn6OlJJwOknhrZ6MXMR18ui33g5e3-Dbsh-vEbitV7mzpp0d4EbEuIqz1KpkFf6za5-I7qU41QJCtteOM8BikZ6WHFnSLPnnOXPIIfCdsWMmp7Iewca0kcwD12gGJ8Cvin_GspvfyFpCLcllQN6BNh3RRld7goPnXguyCgRuJv_SMi8EZVVkwlaVA4X4H7hmsuzMvOiupZyPkHHvfCXWlk6CYjOn9a4twrj6HtVdNErbcexMuEhiV8',
+		links: [],
+	},
+	{
+		title: 'Roots Below',
+		year: '2019',
+		type: 'Debut Album',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuA_PWxgN5_DWIAbov2znVihw8v0NYp8uFaBtjGZNXtVfdsvH0VQoDd1IIQr4iijMeu9mrkh_NKTyvKJsE9UpwU8SN4_8LvfE69snTyGDHBR9zl3Pm9sJrtKsjDqyo0I84RRJIZYq4tBg8dQHuGbSnBdCaoDEBE5suxn5-5y0EQstX2hEV44xeTicYOsGlX1O2G3h8emYvW3e7DPvbeYpf3Nk4uS5zXpRPfxSZf8bqOcRwMC9xDR7yPg44lN1k-2MSOszjCZ5T0PNSU',
+		links: [],
+	},
+];
 
-const releaseEntries = (await getCollection('releases')).sort(
-	(a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime(),
-);
+const singles = [
+	{
+		title: 'Midnight Pulse',
+		year: '2024',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuCy2YKss1WlqUX1GQapHa2QPAlDqyv9JJB3al9vT5ggPAs8zXu_jTB0al5Qn6UXwhdQdU_v4OYl89vz623TQPnRqq4_HzKffpHo9A8O9Mxg_U_B2ya6U0O3CiGm0RowhxklcisHBsJAxtTMei1pQ2iF4PEHf0_cVJuLgCtiCZLgA3ES-cWGCZb00OC10CiYjDowl2AytXdBeJ4j05Zc-qhHEE8Q5kMEyRAd303WIwOijHhcao46Fg504ebIiefRr34FCNi_mfRlpq4',
+	},
+	{
+		title: 'Velvet Sky',
+		year: '2023',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuDPMDMu0cI0eE9CdJYQHimEzXX3ek8xe1ZcI0T6NeAxxH1YVHGMBPwXCeRMfa-c6n9SDmldoAX_8vF-TuOd-pWAysu2h8gWCoBjXO-rv-f-YStlfhCUENlXVQt9FIkMdmr-sRfcx2HuxMoIh4y3ILQXOplUgBS-Yrbetos9vfnG8wtPl4T6tJexTj44MbAZNj0YkxUScpcumiHlPo7ezAJbMcjGr5QHMpIRmMp1Fvg5g1UhvXTAoAOhqd0sITCM5a46EGMtSbabM9c',
+	},
+	{
+		title: 'Zero State',
+		year: '2023',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuCmajrp3HKGruKFF6kDor9RWuxtSCSSQzg0n18mbbkNG3K_JrMMI_S5RN2qfx6wqOrAR75Op6O1uA_E_XbpY01IBX5uo549og5aXSKNnB5Z-sCQ4-YwdMScZaYmaI0RHnI4845qkJh3cNpMFYxw0l9-Javifhe2KfDBF7nzFeXOnAI2nxZtCUSCCA15K_M5Rrfu1gKVS3jp_-umhNSc2vxqQt6o3GB9PxzzxMV3pr5m1ZFKLp9uZ8d_euOsUtBozC3SeQyUTc1jb6U',
+	},
+	{
+		title: 'Lost Signals',
+		year: '2022',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuAugW8agUhQooA7YXbMUSQz8c3K1K5zHPIFocI--4Splh2AVUWGMspnFBgWP0fsnNGXAxXytOmFi5oMXOKE6Zbcrwodi9zGRA8SHSd9_KxSvwqEAun6keTHCZvRrkSzpymEgRGl2O9eJKRDA5zRLp3CJEWueUfN83L2xH3KdqcztSSt20zygKlhuQBdct9pJ72XHOOinCX1MjJSRi8TdBLJWOfeDVgnt26vgZC6WiqsNnGYAZpTXmRgoHQ3RNYKs8WCqobRydllYfs',
+	},
+	{
+		title: 'Binary Star',
+		year: '2022',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuCjiXhlKVy_MDguZBMXD4bX86FR18U92g3yOCqo14cno7P_B-ZCyUWpJcCSU51oeRMyZMYy7af5OpukvEljsKGGKSQ-mx0uyBJFtiy_sSsusZcF5mlkXb5-AU_BzbJC2gBCPC9-fnNOTLwrPfPoaT6wSP3QXebUwa4tJte3CbDk60C212xtigghNmA5xfvkGyfeoDZieqBoGrFjRjvjIPu00yWQvzHLzs0yaxIDO7GPf-k_1C5B9ppql_LqYBB2Pa2xRli8Oy57QHY',
+	},
+	{
+		title: 'Feedback Loop',
+		year: '2021',
+		image:
+			'https://lh3.googleusercontent.com/aida-public/AB6AXuDLqYyz0qH8uBCJmNPYFZBIsfb5tGKL3pWm5BW36yobxGA_QcV6m9jAhyEiMXtR6niyRHZlq5_oHGV65U-zioP3H7ROr_8vRC7FD2Uqx1xAzYJvZ08h93voKAYI_Y1i_JBcmEIo6-jYaGzG0HAhhhOt1sara3uRdL-j1qtUfclYR2PfLJ_uMwOQ4LXIx-fq9NsjZOAqVX3aTvhqxeb1_nF2B0HgPqgQ3rcQOuPRgMgKbN_ctgPSdqXgBCD0UDbO0TbxhSGUDDSKgLg',
+	},
+];
 
-const releasesWithContent = await Promise.all(
-	releaseEntries.map(async (entry) => {
-		const { Content } = await entry.render();
-		return {
-			entry,
-			Content,
-		};
-	}),
-);
+const miniCover =
+	'https://lh3.googleusercontent.com/aida-public/AB6AXuD9DmqpuOJPeR0O2zxh44-rSJWmVZQgmUE4AMp6UC_XIuvhSQoeru121oGXF55wapOKVQ4F49zyvhyhYWPYMT_XGx_tPXWZ1A2yQabP0s3X5Q5nht_BQnipKP5aNsyX_XiA_UhFQRgKWjzzQFulE6PA_pez6wjDEzfm8ZYRu5JizOpKtFIJkzF-bPqUvSfMJdu0xjFTcoSr_WbdGxCuBNCvFzCbxwF0VOhSm7G4ggS8EG15Yo6atMbakIt8IzIS1_jSOpLhI775WN8';
 ---
 
-<BaseLayout title="Music" description="evonyのリリース一覧。">
-	<section class="section-head">
-		<h1>Music</h1>
-		<p class="summary">リリースはすべてMarkdownで管理し、追加していける構成です。</p>
-	</section>
+<BaseLayout title="Music" description="Indie Band releases and singles.">
+	<div class="music-page">
+		<header class="music-topbar">
+			<div class="music-topbar-inner">
+				<a class="music-brand" href="/" aria-label="Noisy Echoes home">
+					<svg class="music-brand-icon" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+						<path
+							d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
+						></path>
+					</svg>
+					<span class="music-brand-text">Noisy Echoes</span>
+				</a>
+				<nav class="music-nav" aria-label="Primary navigation">
+					<a class="is-active" href="/music">Music</a>
+					<a href="#">Shows</a>
+					<a href="#">Store</a>
+					<a href="#">Bio</a>
+				</nav>
+				<div class="music-utility" aria-label="Utility">
+					<button class="icon-button" type="button" aria-label="Cart">
+						<span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+					</button>
+					<button class="icon-button" type="button" aria-label="Search">
+						<span class="material-symbols-outlined" aria-hidden="true">search</span>
+					</button>
+				</div>
+			</div>
+		</header>
 
-	<section class="release-list">
-		{
-			releasesWithContent.map(({ entry, Content }) => (
-				<article class="release-card">
-					<div class="release-cover">
-						<img src={entry.data.cover} alt={`${entry.data.title} cover`} loading="lazy" />
+		<main class="music-main">
+			<section class="release-section">
+				<h1>Releases</h1>
+				<p class="section-lead">
+					A complete collection of studio recordings, experimental sessions, and live bootlegs.
+				</p>
+
+				<div class="release-tabs" role="tablist" aria-label="Release categories">
+					<button class="is-active" type="button">Studio Albums</button>
+					<button type="button">EPs &amp; Singles</button>
+					<button type="button">Live</button>
+				</div>
+
+				<div class="album-grid">
+					{
+						albums.map((album) => (
+							<article class="album-card">
+								<div class="album-cover">
+									<img src={album.image} alt={`${album.title} cover`} loading="lazy" />
+								</div>
+								<h2>{album.title}</h2>
+								<p class="album-meta">
+									{album.year} • {album.type}
+								</p>
+								{album.links.length > 0 && (
+									<div class="album-links">
+										{album.links.map((link) => (
+											<span>{link}</span>
+										))}
+									</div>
+								)}
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="single-section">
+				<div class="single-head">
+					<h3>Latest Singles</h3>
+					<a href="#">View All Singles</a>
+				</div>
+				<div class="single-grid">
+					{
+						singles.map((single) => (
+							<article class="single-card">
+								<div class="single-cover">
+									<img src={single.image} alt={`${single.title} cover`} loading="lazy" />
+								</div>
+								<h4>{single.title}</h4>
+								<p>{single.year}</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
+		</main>
+
+		<footer class="music-footer">
+			<div class="music-footer-inner">
+				<div>
+					<h5>Noisy Echoes</h5>
+					<p>
+						Independent sonic exploration from the heart of the underground. Join the mailing list for
+						secret shows and early vinyl drops.
+					</p>
+				</div>
+				<div class="footer-links">
+					<h6>Quick Links</h6>
+					<a href="#">Discography</a>
+					<a href="#">Tour Dates</a>
+					<a href="#">Merchandise</a>
+					<a href="#">Privacy Policy</a>
+				</div>
+				<div class="footer-social">
+					<h6>Follow Us</h6>
+					<div class="social-icons">
+						<a href="#" aria-label="Share">
+							<span class="material-symbols-outlined" aria-hidden="true">share</span>
+						</a>
+						<a href="#" aria-label="Listen">
+							<span class="material-symbols-outlined" aria-hidden="true">headphones</span>
+						</a>
+						<a href="#" aria-label="Gallery">
+							<span class="material-symbols-outlined" aria-hidden="true">camera_alt</span>
+						</a>
 					</div>
-					<div>
-						<div class="release-meta">
-							<span class="pill">{entry.data.format.toUpperCase()}</span>
-							<span class="pill">{formatDate(entry.data.releaseDate)}</span>
-							{entry.data.catalog && <span class="pill">{entry.data.catalog}</span>}
-						</div>
-						<h2>{entry.data.title}</h2>
-						<p class="summary">{entry.data.summary}</p>
-						<div class="entry-body">
-							<Content />
-						</div>
-						<div class="button-row">
-							{entry.data.streamingUrl && (
-								<a class="button secondary" href={entry.data.streamingUrl} target="_blank" rel="noreferrer">
-									Streaming
-								</a>
-							)}
-							{entry.data.youtubeUrl && (
-								<a class="button secondary" href={entry.data.youtubeUrl} target="_blank" rel="noreferrer">
-									YouTube
-								</a>
-							)}
-						</div>
+					<p class="footer-copy">© 2024 Noisy Echoes. All Rights Reserved.</p>
+				</div>
+			</div>
+		</footer>
+
+		<div class="music-player">
+			<div class="music-player-inner">
+				<div class="player-track">
+					<div class="player-thumb">
+						<img src={miniCover} alt="Mini cover art" loading="lazy" />
 					</div>
-				</article>
-			))
-		}
-	</section>
+					<div class="player-track-meta">
+						<p>The Void Echoes</p>
+						<span>Noisy Echoes</span>
+					</div>
+				</div>
+
+				<div class="player-controls">
+					<div class="player-buttons">
+						<button type="button" aria-label="Previous">
+							<span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
+						</button>
+						<button class="play-button" type="button" aria-label="Play">
+							<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+						</button>
+						<button type="button" aria-label="Next">
+							<span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
+						</button>
+					</div>
+					<div class="track-progress" aria-hidden="true">
+						<span></span>
+					</div>
+				</div>
+
+				<div class="player-extra">
+					<button type="button" aria-label="Volume">
+						<span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+					</button>
+					<button type="button" aria-label="Playlist">
+						<span class="material-symbols-outlined" aria-hidden="true">list</span>
+					</button>
+					<div class="volume-progress" aria-hidden="true">
+						<span></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </BaseLayout>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap');
+	@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;800;900&display=swap');
+
+	:global(body) {
+		background: #efefeb;
+	}
+
+	:global(.site-main.container) {
+		width: min(1260px, 95vw);
+		padding: 1.25rem 0 7rem;
+	}
+
+	:global(.site-header),
+	:global(.site-footer) {
+		display: none;
+	}
+
+	.music-page {
+		--primary: #17cfb0;
+		--surface: #f9f8f4;
+		--ink: #11211e;
+		--line: #d0d0cb;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		color: var(--ink);
+		font-family: 'Work Sans', 'Noto Sans JP', sans-serif;
+	}
+
+	.music-topbar {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		background: rgb(249 248 244 / 88%);
+		backdrop-filter: blur(8px);
+		border-bottom: 1px solid rgb(17 33 30 / 12%);
+	}
+
+	.music-topbar-inner {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 1rem 1.55rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.music-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.52rem;
+		text-decoration: none;
+	}
+
+	.music-brand-icon {
+		width: 1.22rem;
+		height: 1.22rem;
+		color: var(--primary);
+	}
+
+	.music-brand-text {
+		font-size: 0.76rem;
+		font-weight: 900;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+
+	.music-nav {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.6rem;
+	}
+
+	.music-nav a {
+		font-size: 0.56rem;
+		font-weight: 800;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: rgb(17 33 30 / 70%);
+	}
+
+	.music-nav a.is-active {
+		color: rgb(17 33 30 / 100%);
+	}
+
+	.music-utility {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.icon-button {
+		width: 1.95rem;
+		height: 1.95rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 0;
+		background: transparent;
+		border-radius: 999px;
+		color: rgb(17 33 30 / 74%);
+		cursor: pointer;
+	}
+
+	.icon-button:hover {
+		background: rgb(23 207 176 / 12%);
+		color: rgb(17 33 30 / 96%);
+	}
+
+	.icon-button .material-symbols-outlined {
+		font-size: 1.16rem;
+	}
+
+	.music-main {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 2.2rem 1.55rem 2.75rem;
+	}
+
+	.release-section h1 {
+		margin: 0 0 0.65rem;
+		font-size: clamp(2.65rem, 9vw, 5.25rem);
+		line-height: 0.9;
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		text-transform: uppercase;
+	}
+
+	.section-lead {
+		margin: 0 0 1.55rem;
+		max-width: 28rem;
+		font-size: 0.85rem;
+		line-height: 1.5;
+		color: rgb(17 33 30 / 56%);
+	}
+
+	.release-tabs {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		border-bottom: 1px solid rgb(17 33 30 / 12%);
+		margin-bottom: 1.2rem;
+	}
+
+	.release-tabs button {
+		padding: 0 0 0.72rem;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: transparent;
+		font-size: 0.58rem;
+		font-weight: 800;
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+		color: rgb(17 33 30 / 38%);
+		cursor: pointer;
+	}
+
+	.release-tabs button.is-active {
+		color: rgb(17 33 30 / 100%);
+		border-color: var(--primary);
+	}
+
+	.album-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.25rem 1.7rem;
+	}
+
+	.album-card {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.album-cover {
+		background: #e6e4de;
+		aspect-ratio: 1 / 1;
+		margin-bottom: 0.75rem;
+	}
+
+	.album-cover img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.album-card h2 {
+		margin: 0 0 0.16rem;
+		font-size: 1.52rem;
+		line-height: 1.02;
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		text-transform: uppercase;
+	}
+
+	.album-meta {
+		margin: 0;
+		font-size: 0.47rem;
+		font-weight: 800;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+		color: rgb(17 33 30 / 60%);
+	}
+
+	.album-links {
+		margin-top: 0.44rem;
+		display: inline-flex;
+		gap: 0.4rem;
+		flex-wrap: wrap;
+	}
+
+	.album-links span {
+		border: 1px solid rgb(17 33 30 / 18%);
+		padding: 0.12rem 0.36rem;
+		font-size: 0.42rem;
+		font-weight: 900;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+	}
+
+	.single-section {
+		margin-top: 2rem;
+	}
+
+	.single-head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.single-head h3 {
+		margin: 0;
+		font-size: 2rem;
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		text-transform: uppercase;
+	}
+
+	.single-head a {
+		text-decoration: none;
+		padding-bottom: 0.2rem;
+		border-bottom: 1px solid var(--primary);
+		font-size: 0.52rem;
+		font-weight: 800;
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+	}
+
+	.single-grid {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.single-cover {
+		aspect-ratio: 1 / 1;
+		margin-bottom: 0.42rem;
+		background: #ecebe5;
+	}
+
+	.single-cover img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.single-card h4 {
+		margin: 0 0 0.14rem;
+		font-size: 0.52rem;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.single-card p {
+		margin: 0;
+		font-size: 0.45rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgb(17 33 30 / 52%);
+	}
+
+	.music-footer {
+		margin-top: 2.25rem;
+		background: #11211e;
+		color: #f9f7f2;
+	}
+
+	.music-footer-inner {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 2.4rem 1.55rem;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2.2rem;
+	}
+
+	.music-footer h5 {
+		margin: 0 0 0.95rem;
+		font-size: 1.5rem;
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		text-transform: uppercase;
+		color: var(--primary);
+	}
+
+	.music-footer p {
+		margin: 0;
+		max-width: 19rem;
+		font-size: 0.72rem;
+		line-height: 1.6;
+		color: rgb(249 247 242 / 52%);
+	}
+
+	.footer-links,
+	.footer-social {
+		display: flex;
+		flex-direction: column;
+		gap: 0.52rem;
+	}
+
+	.music-footer h6 {
+		margin: 0 0 0.35rem;
+		font-size: 0.56rem;
+		font-weight: 700;
+		letter-spacing: 0.24em;
+		text-transform: uppercase;
+		color: rgb(249 247 242 / 36%);
+	}
+
+	.footer-links a {
+		text-decoration: none;
+		font-size: 0.78rem;
+	}
+
+	.footer-links a:hover {
+		color: var(--primary);
+	}
+
+	.social-icons {
+		display: inline-flex;
+		gap: 0.5rem;
+	}
+
+	.social-icons a {
+		width: 2rem;
+		height: 2rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid rgb(249 247 242 / 14%);
+		text-decoration: none;
+		color: #f9f7f2;
+	}
+
+	.social-icons a:hover {
+		border-color: var(--primary);
+		background: rgb(23 207 176 / 18%);
+	}
+
+	.social-icons .material-symbols-outlined {
+		font-size: 0.9rem;
+	}
+
+	.footer-copy {
+		margin-top: 0.7rem;
+		font-size: 0.5rem;
+		letter-spacing: 0.03em;
+		color: rgb(249 247 242 / 32%);
+	}
+
+	.music-player {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 40;
+		background: var(--surface);
+		border-top: 1px solid rgb(23 207 176 / 34%);
+		box-shadow: 0 -18px 28px rgb(17 33 30 / 10%);
+	}
+
+	.music-player-inner {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 0.5rem 0.85rem 0.5rem 1.25rem;
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		align-items: center;
+		gap: 0.9rem;
+	}
+
+	.player-track {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		min-width: 0;
+	}
+
+	.player-thumb {
+		width: 2rem;
+		height: 2rem;
+		background: rgb(23 207 176 / 18%);
+		overflow: hidden;
+		flex-shrink: 0;
+	}
+
+	.player-thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.player-track-meta {
+		min-width: 0;
+	}
+
+	.player-track-meta p,
+	.player-track-meta span {
+		margin: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.player-track-meta p {
+		font-size: 0.58rem;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.player-track-meta span {
+		font-size: 0.5rem;
+		color: rgb(17 33 30 / 56%);
+	}
+
+	.player-controls {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.24rem;
+	}
+
+	.player-buttons {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.54rem;
+	}
+
+	.player-buttons button,
+	.player-extra button {
+		width: 1.8rem;
+		height: 1.8rem;
+		border: 0;
+		background: transparent;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: rgb(17 33 30 / 60%);
+		cursor: pointer;
+	}
+
+	.player-buttons button:hover,
+	.player-extra button:hover {
+		color: rgb(17 33 30 / 100%);
+	}
+
+	.play-button {
+		background: var(--primary);
+		color: var(--ink);
+		border-radius: 999px;
+	}
+
+	.play-button:hover {
+		color: var(--ink);
+		filter: brightness(0.96);
+	}
+
+	.player-buttons .material-symbols-outlined,
+	.player-extra .material-symbols-outlined {
+		font-size: 1.1rem;
+	}
+
+	.track-progress,
+	.volume-progress {
+		width: 100%;
+		height: 0.16rem;
+		background: rgb(23 207 176 / 20%);
+		overflow: hidden;
+	}
+
+	.track-progress {
+		max-width: 11rem;
+	}
+
+	.volume-progress {
+		width: 4rem;
+	}
+
+	.track-progress span,
+	.volume-progress span {
+		display: block;
+		height: 100%;
+		background: var(--primary);
+	}
+
+	.track-progress span {
+		width: 34%;
+	}
+
+	.volume-progress span {
+		width: 66%;
+	}
+
+	.player-extra {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.4rem;
+	}
+
+	@media (max-width: 1024px) {
+		.album-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.single-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.music-footer-inner {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (max-width: 800px) {
+		.music-nav {
+			display: none;
+		}
+
+		.album-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1rem;
+		}
+
+		.single-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.music-player-inner {
+			grid-template-columns: 1fr auto;
+			padding: 0.5rem 0.8rem;
+		}
+
+		.player-track-meta,
+		.player-extra {
+			display: none;
+		}
+
+		.player-controls {
+			grid-column: 2;
+		}
+	}
+
+	@media (max-width: 520px) {
+		:global(.site-main.container) {
+			width: min(1260px, 100vw);
+			padding-top: 0;
+		}
+
+		.music-page {
+			border-left: 0;
+			border-right: 0;
+		}
+
+		.music-topbar-inner,
+		.music-main,
+		.music-footer-inner {
+			padding-left: 0.9rem;
+			padding-right: 0.9rem;
+		}
+
+		.album-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.single-head {
+			align-items: center;
+		}
+
+		.single-head h3 {
+			font-size: 1.5rem;
+		}
+
+		.music-footer-inner {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+	}
+</style>
