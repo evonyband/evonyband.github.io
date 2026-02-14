@@ -1,0 +1,13 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="1200" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#213243"/>
+      <stop offset="1" stop-color="#4C6E86"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#hg)"/>
+  <path d="M0 820C180 760 350 740 570 760C810 782 980 872 1200 900V1200H0V820Z" fill="#E8E0D0" fill-opacity="0.33"/>
+  <path d="M0 910C200 846 360 840 570 858C820 878 980 944 1200 980V1200H0V910Z" fill="#F5EAD8" fill-opacity="0.45"/>
+  <text x="88" y="180" fill="#F6F0E2" font-family="Noto Sans JP, sans-serif" font-size="86" font-weight="900">EVONY</text>
+  <text x="88" y="280" fill="#F6F0E2" font-family="Noto Sans JP, sans-serif" font-size="118" font-weight="900">Harbor Lines</text>
+</svg>

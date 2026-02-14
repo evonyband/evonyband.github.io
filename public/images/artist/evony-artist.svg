@@ -1,0 +1,14 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6EDDA"/>
+      <stop offset="1" stop-color="#E8D4B0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#g1)"/>
+  <circle cx="890" cy="250" r="160" fill="#CEAE7D" fill-opacity="0.48"/>
+  <circle cx="250" cy="640" r="220" fill="#D9C19A" fill-opacity="0.52"/>
+  <path d="M250 700C355 530 500 460 640 470C760 478 856 558 930 700" stroke="#6D4621" stroke-width="24" stroke-linecap="round"/>
+  <text x="90" y="170" fill="#6D4621" font-family="Noto Sans JP, sans-serif" font-size="96" font-weight="900" letter-spacing="8">EVONY</text>
+  <text x="90" y="240" fill="#835A2F" font-family="Noto Sans JP, sans-serif" font-size="40" font-weight="700">Official Artist Visual</text>
+</svg>

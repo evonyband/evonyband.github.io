@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const formatDate = (date: Date) =>
+	new Intl.DateTimeFormat('ja-JP', {
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+	}).format(date);
+
+const releaseEntries = (await getCollection('releases')).sort(
+	(a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime(),
+);
+
+const releasesWithContent = await Promise.all(
+	releaseEntries.map(async (entry) => {
+		const { Content } = await entry.render();
+		return {
+			entry,
+			Content,
+		};
+	}),
+);
+---
+
+<BaseLayout title="Music" description="evonyのリリース一覧。">
+	<section class="section-head">
+		<h1>Music</h1>
+		<p class="summary">リリースはすべてMarkdownで管理し、追加していける構成です。</p>
+	</section>
+
+	<section class="release-list">
+		{
+			releasesWithContent.map(({ entry, Content }) => (
+				<article class="release-card">
+					<div class="release-cover">
+						<img src={entry.data.cover} alt={`${entry.data.title} cover`} loading="lazy" />
+					</div>
+					<div>
+						<div class="release-meta">
+							<span class="pill">{entry.data.format.toUpperCase()}</span>
+							<span class="pill">{formatDate(entry.data.releaseDate)}</span>
+							{entry.data.catalog && <span class="pill">{entry.data.catalog}</span>}
+						</div>
+						<h2>{entry.data.title}</h2>
+						<p class="summary">{entry.data.summary}</p>
+						<div class="entry-body">
+							<Content />
+						</div>
+						<div class="button-row">
+							{entry.data.streamingUrl && (
+								<a class="button secondary" href={entry.data.streamingUrl} target="_blank" rel="noreferrer">
+									Streaming
+								</a>
+							)}
+							{entry.data.youtubeUrl && (
+								<a class="button secondary" href={entry.data.youtubeUrl} target="_blank" rel="noreferrer">
+									YouTube
+								</a>
+							)}
+						</div>
+					</div>
+				</article>
+			))
+		}
+	</section>
+</BaseLayout>

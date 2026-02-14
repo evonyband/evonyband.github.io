@@ -1,0 +1,22 @@
+---
+import Nav from './Nav.astro';
+
+interface Props {
+	currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+	<div class="container header-row">
+		<a class="brand" href="/" aria-label="EVONY Home">
+			<img src="/images/logo/evony-logo.svg" alt="EVONY logo" width="48" height="48" loading="lazy" />
+			<div class="brand-copy">
+				<p class="brand-name">EVONY</p>
+				<p class="brand-sub">Official Site</p>
+			</div>
+		</a>
+		<Nav currentPath={currentPath} />
+	</div>
+</header>

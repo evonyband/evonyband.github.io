@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const formatDate = (date: Date) =>
+	new Intl.DateTimeFormat('ja-JP', {
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+	}).format(date);
+
+const newsEntries = (await getCollection('news', ({ data }) => data.published !== false)).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const latestNews = newsEntries.slice(0, 2);
+
+const releases = (await getCollection('releases')).sort(
+	(a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime(),
+);
+const latestRelease = releases[0];
+const latestMvRelease = releases.find((release) => Boolean(release.data.youtubeUrl));
+---
+
+<BaseLayout title="Home" description="evony公式サイト。最新ニュースとリリース情報を掲載。">
+	<section class="hero">
+		<div class="hero-panel">
+			<p class="hero-meta">Official Artist Website</p>
+			<h1>EVONY</h1>
+			<p class="hero-lead">
+				余白と熱量を共存させるサウンドを目指し、リリース情報や映像作品を発信しています。
+			</p>
+			<div class="button-row">
+				<a class="button secondary" href="/news">News一覧へ</a>
+				<a class="button secondary" href="/music">Music一覧へ</a>
+			</div>
+		</div>
+		<div class="hero-artist">
+			<img src="/images/artist/evony-artist.svg" alt="evony artist visual" loading="lazy" />
+		</div>
+	</section>
+
+	<section class="section-block">
+		<div class="section-head">
+			<h2>Latest News</h2>
+			<a class="section-link" href="/news">全件を見る</a>
+		</div>
+		<div class="card-grid">
+			{
+				latestNews.map((entry) => (
+					<article class="card">
+						<p class="meta">
+							{formatDate(entry.data.date)} / {entry.data.category}
+						</p>
+						<h3>{entry.data.title}</h3>
+						<p class="summary">{entry.data.summary}</p>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="section-block">
+		<div class="section-head">
+			<h2>Latest Release</h2>
+			<a class="section-link" href="/music">全リリースを見る</a>
+		</div>
+		{
+			latestRelease && (
+				<article class="release-card">
+					<div class="release-cover">
+						<img src={latestRelease.data.cover} alt={`${latestRelease.data.title} cover`} loading="lazy" />
+					</div>
+					<div>
+						<div class="release-meta">
+							<span class="pill">{latestRelease.data.format.toUpperCase()}</span>
+							<span class="pill">{formatDate(latestRelease.data.releaseDate)}</span>
+							{latestRelease.data.catalog && <span class="pill">{latestRelease.data.catalog}</span>}
+						</div>
+						<h3>{latestRelease.data.title}</h3>
+						<p class="summary">{latestRelease.data.summary}</p>
+						<div class="button-row">
+							{latestRelease.data.streamingUrl && (
+								<a
+									class="button secondary"
+									href={latestRelease.data.streamingUrl}
+									target="_blank"
+									rel="noreferrer"
+								>
+									Streaming
+								</a>
+							)}
+							{latestRelease.data.youtubeUrl && (
+								<a
+									class="button secondary"
+									href={latestRelease.data.youtubeUrl}
+									target="_blank"
+									rel="noreferrer"
+								>
+									MV
+								</a>
+							)}
+						</div>
+					</div>
+				</article>
+			)
+		}
+	</section>
+
+	<section class="section-block">
+		<div class="card">
+			<h2>Latest MV</h2>
+			{
+				latestMvRelease ? (
+					<>
+						<p class="summary">
+							最新MV: <strong>{latestMvRelease.data.title}</strong>
+						</p>
+						<div class="button-row">
+							<a class="button" href={latestMvRelease.data.youtubeUrl} target="_blank" rel="noreferrer">
+								YouTubeで見る
+							</a>
+						</div>
+					</>
+				) : (
+					<p class="summary">公開準備中です。更新をお待ちください。</p>
+				)
+			}
+		</div>
+	</section>
+</BaseLayout>
