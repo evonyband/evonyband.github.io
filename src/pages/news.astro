@@ -1,49 +1,571 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const formatDate = (date: Date) =>
-	new Intl.DateTimeFormat('ja-JP', {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-	}).format(date);
-
-const newsEntries = (await getCollection('news', ({ data }) => data.published !== false)).sort(
-	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
-
-const newsWithContent = await Promise.all(
-	newsEntries.map(async (entry) => {
-		const { Content } = await entry.render();
-		return {
-			entry,
-			Content,
-		};
-	}),
-);
 ---
 
-<BaseLayout title="News" description="evonyのニュース一覧。全記事を表示。">
-	<section class="section-head">
-		<h1>News</h1>
-		<p class="summary">Markdownで管理している全ニュースを掲載しています。</p>
-	</section>
+<BaseLayout title="News" description="Latest updates from the studio and the road.">
+	<div class="news-page">
+		<header class="news-topbar">
+			<div class="news-topbar-inner">
+				<a class="news-brand" href="/" aria-label="Indie Band Home">
+					<span class="material-symbols-outlined brand-icon" aria-hidden="true">blur_on</span>
+					<span class="brand-text">INDIE BAND</span>
+				</a>
 
-	<section class="entry-list">
-		{
-			newsWithContent.map(({ entry, Content }) => (
-				<article class="entry-card">
-					<p class="meta">
-						{formatDate(entry.data.date)} / {entry.data.category}
-					</p>
-					<h2>{entry.data.title}</h2>
-					<p class="summary">{entry.data.summary}</p>
-					<div class="entry-body">
-						<Content />
+				<nav class="news-nav" aria-label="Primary navigation">
+					<a href="/">Home</a>
+					<a href="/news" class="is-active">News</a>
+					<a href="#">Tour</a>
+					<a href="#">Store</a>
+					<a href="/about">Contact</a>
+				</nav>
+
+				<div class="news-utility-links" aria-label="Utility links">
+					<a href="#" aria-label="Music">
+						<span class="material-symbols-outlined" aria-hidden="true">music_note</span>
+					</a>
+					<a href="#" aria-label="Podcasts">
+						<span class="material-symbols-outlined" aria-hidden="true">podcasts</span>
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<main class="news-main">
+			<section class="news-hero">
+				<h1>News</h1>
+				<div class="news-subline">
+					<span class="subline-mark" aria-hidden="true"></span>
+					<p>Latest updates from the studio and the road.</p>
+				</div>
+			</section>
+
+			<section class="news-list">
+				<article class="news-entry">
+					<div class="news-entry-date">
+						<span>May 20, 2024</span>
+					</div>
+					<div class="news-entry-body">
+						<h2>European Autumn Tour Dates Revealed</h2>
+						<p>
+							We are thrilled to announce a 15-date headline tour across Europe this coming October and
+							November. Starting in Berlin and ending at London&apos;s Brixton Academy, we&apos;ll be
+							bringing a completely new stage production and debuting songs from our upcoming third record.
+							Tickets go on sale this Friday at 10 AM local time.
+						</p>
+						<a href="#" class="news-action">
+							Read Full Details
+							<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+						</a>
 					</div>
 				</article>
-			))
-		}
-	</section>
+
+				<article class="news-entry">
+					<div class="news-entry-date">
+						<span>April 15, 2024</span>
+					</div>
+					<div class="news-entry-body">
+						<h2>New Single &apos;Echoes in the Hall&apos; Out Now</h2>
+						<div class="news-media-wide">
+							<img
+								src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyIdRsrnTMccQReEHVIqygFZkzLpPeuGdie9B6rB662mlRGEUKSzwMNVi3Chzy6YSMsj5WE4HyYTu_lMHOSJGbECGrU_PJfMZn4Uqpv1_Mt6vYRVJh7PMTPKDSpWaWNWdCCmKlUnblmFnPxI1XZfymbgaXk-7RdDjHNah4hKXEapLpxxj1uo4ihkTzyyrpwS5zEPjRFiDEGr4IfMOLcRDByI66V_eO5W8t-1qO4mOBvRpzAEIBgKaOddl773Sk74EE8J2hodxEW1Y"
+								alt="Blurred aesthetic photo of a band performing on stage"
+								loading="lazy"
+							/>
+						</div>
+						<p>
+							Our new single is finally here, produced by Martha Riley and recorded at The Echo Chamber
+							in Seattle. It&apos;s a song about the spaces we leave behind. You can stream it now on all
+							platforms or watch the official music video directed by Sam Veda.
+						</p>
+						<div class="news-link-row">
+							<a href="#" class="news-action">Listen Now</a>
+							<a href="#" class="news-secondary-link">Watch Video</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="news-entry">
+					<div class="news-entry-date">
+						<span>March 22, 2024</span>
+					</div>
+					<div class="news-entry-body">
+						<h2>Limited Edition Vinyl Re-issue</h2>
+						<p>
+							The debut self-titled EP is getting its first vinyl press in five years. We&apos;ve opted for
+							a &apos;Static Gray&apos; marbled 180g heavyweight vinyl, limited to 500 hand-numbered copies.
+							Available exclusively through our webstore.
+						</p>
+						<a href="#" class="news-action">
+							Pre-order Store
+							<span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+						</a>
+					</div>
+				</article>
+
+				<article class="news-entry news-entry-last">
+					<div class="news-entry-date">
+						<span>February 10, 2024</span>
+					</div>
+					<div class="news-entry-body">
+						<h2>Studio Update: Day 45</h2>
+						<p>
+							Drum tracking is complete. We&apos;ve spent the last week experimenting with tape loops and
+							analog synths. The vibe is significantly heavier than anything we&apos;ve done before.
+							Looking forward to sharing this sonic evolution with you all soon.
+						</p>
+						<div class="news-gallery">
+							<div class="news-gallery-item">
+								<img
+									src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQEJgt2Yk3faccnQNsQ4O898GVN4Xx_76v-LLkY5GyKTidBh2wx1CLX1sMC_g-KxlNPh-dFNN_OQK32bRQF3tOYrns7mc_OCBgYuP_fzIJrAPKFO9JB-ATdhR4IPPA-yrZK_sJYDNO138DAI6uELIslzLHI_ioYS_Dnko38Srp0kpSMqKX9UaQff_viGaQxH-i6CKN-WFdZxUWCq3lGlLwZNiWG7YjBQJN7KWYDLUks-VJgiwAvWbAISFJh7HeSnYe9s_lbY2UejU"
+									alt="Close up of an analog recording studio desk"
+									loading="lazy"
+								/>
+							</div>
+							<div class="news-gallery-item">
+								<img
+									src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjy9V1WsnA83ugmrVs4uqsDTg_UpmkyQontqTNk6AOqglPMiYANfopgh2NlnqXOjvjQ3LoPWEb5gumcNyar7TnSgwWX29S748cUKXv6yPyvtKnuczkp3nFzMcrETcJdQzRhpbRA0u2dDQGjl5zLLqUgOggTW23vXw5wtN5dQt9ETbewCOSrf1OXlRNTFvss9_HzKnxavyg8Zg0h8FF4G-LEzbQSau7zDeN1WvUXcDJ-gQh5iDISEAccOxCrbuZfYa3y1S5C-Q4IOA"
+									alt="Microphone in a dark recording studio"
+									loading="lazy"
+								/>
+							</div>
+						</div>
+					</div>
+				</article>
+			</section>
+
+			<div class="news-pagination">
+				<button class="pager-button is-disabled" type="button" disabled>
+					<span class="material-symbols-outlined" aria-hidden="true">west</span>
+					Previous
+				</button>
+				<div class="pager-index" aria-label="Pagination">
+					<span class="is-current">01</span>
+					<span>02</span>
+					<span>03</span>
+				</div>
+				<button class="pager-button" type="button">
+					Next
+					<span class="material-symbols-outlined" aria-hidden="true">east</span>
+				</button>
+			</div>
+		</main>
+
+		<footer class="news-footer">
+			<div class="news-footer-inner">
+				<p class="news-footer-copy">© 2024 INDIE BAND. ALL RIGHTS RESERVED.</p>
+				<div class="news-footer-links">
+					<a href="#">Newsletter</a>
+					<a href="#">Privacy</a>
+					<a href="#">Press Kit</a>
+				</div>
+				<div class="news-footer-icons">
+					<a href="#" aria-label="Language">
+						<span class="material-symbols-outlined" aria-hidden="true">language</span>
+					</a>
+					<a href="#" aria-label="Share">
+						<span class="material-symbols-outlined" aria-hidden="true">share</span>
+					</a>
+				</div>
+			</div>
+		</footer>
+	</div>
 </BaseLayout>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL,GRAD,opsz@400,0,0,24');
+	@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&display=swap');
+
+	:global(body) {
+		background: #efefeb;
+	}
+
+	:global(.site-main.container) {
+		width: min(1260px, 95vw);
+		padding: 1.25rem 0 1.8rem;
+	}
+
+	:global(.site-header),
+	:global(.site-footer) {
+		display: none;
+	}
+
+	.news-page {
+		background: #f9f8f4;
+		border: 1px solid #d0d0cb;
+		color: #11211e;
+		font-family: 'Work Sans', 'Noto Sans JP', sans-serif;
+	}
+
+	.news-topbar {
+		border-bottom: 1px solid rgb(17 33 30 / 10%);
+		padding: 1.25rem 1.6rem;
+	}
+
+	.news-topbar-inner {
+		max-width: 1120px;
+		margin: 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.news-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		text-decoration: none;
+	}
+
+	.brand-icon {
+		font-size: 1.5rem;
+		color: #17cfb0;
+	}
+
+	.brand-text {
+		font-size: 0.76rem;
+		font-weight: 900;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+
+	.news-nav {
+		display: flex;
+		align-items: center;
+		gap: 1.35rem;
+	}
+
+	.news-nav a {
+		text-decoration: none;
+		font-size: 0.58rem;
+		font-weight: 900;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		color: rgb(17 33 30 / 80%);
+	}
+
+	.news-nav a.is-active {
+		color: #17cfb0;
+	}
+
+	.news-utility-links {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+
+	.news-utility-links a {
+		display: inline-flex;
+		align-items: center;
+		color: rgb(17 33 30 / 70%);
+		text-decoration: none;
+	}
+
+	.news-main {
+		max-width: 860px;
+		margin: 0 auto;
+		padding: 3.9rem 1.5rem 3.6rem;
+	}
+
+	.news-hero h1 {
+		margin: 0;
+		font-size: clamp(3.2rem, 11vw, 7.2rem);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 0.88;
+		text-transform: uppercase;
+	}
+
+	.news-subline {
+		margin-top: 1.7rem;
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+	}
+
+	.subline-mark {
+		width: 4.9rem;
+		height: 2px;
+		background: #17cfb0;
+	}
+
+	.news-subline p {
+		margin: 0;
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: rgb(17 33 30 / 58%);
+	}
+
+	.news-list {
+		margin-top: 3.5rem;
+	}
+
+	.news-entry {
+		display: grid;
+		grid-template-columns: minmax(115px, 150px) minmax(0, 1fr);
+		gap: 1.75rem;
+		padding: 2.8rem 0;
+		border-top: 1px solid rgb(17 33 30 / 10%);
+	}
+
+	.news-entry-last {
+		border-bottom: 1px solid rgb(17 33 30 / 10%);
+	}
+
+	.news-entry-date span {
+		display: inline-block;
+		font-size: 0.6rem;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		line-height: 1.5;
+		color: #17cfb0;
+		text-transform: uppercase;
+	}
+
+	.news-entry-body h2 {
+		margin: 0 0 1rem;
+		font-size: clamp(1.75rem, 4.5vw, 2.9rem);
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	.news-entry-body p {
+		margin: 0;
+		font-size: 0.71rem;
+		line-height: 1.74;
+		font-weight: 500;
+		color: rgb(17 33 30 / 70%);
+		max-width: 34.5rem;
+	}
+
+	.news-media-wide {
+		margin: 0 0 1.1rem;
+		aspect-ratio: 16 / 9;
+		background: #f6f8f8;
+		overflow: hidden;
+	}
+
+	.news-media-wide img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: grayscale(1);
+		opacity: 0.82;
+		transition: filter 0.7s ease, opacity 0.7s ease;
+	}
+
+	.news-gallery {
+		margin-top: 1.2rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+
+	.news-gallery-item {
+		flex: 0 0 31%;
+		min-width: 7.4rem;
+		aspect-ratio: 1;
+		overflow: hidden;
+		background: rgb(17 33 30 / 5%);
+	}
+
+	.news-gallery-item img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: grayscale(1);
+		opacity: 0.58;
+	}
+
+	.news-action,
+	.news-secondary-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.22rem;
+		text-decoration: none;
+		text-transform: uppercase;
+		font-size: 0.58rem;
+		font-weight: 900;
+		letter-spacing: 0.07em;
+	}
+
+	.news-action {
+		margin-top: 1.15rem;
+		color: #17cfb0;
+	}
+
+	.news-secondary-link {
+		color: rgb(17 33 30 / 60%);
+	}
+
+	.news-link-row {
+		margin-top: 1.15rem;
+		display: flex;
+		gap: 0.85rem;
+	}
+
+	.news-pagination {
+		margin-top: 1.7rem;
+		padding-top: 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.pager-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		border: 0;
+		background: transparent;
+		padding: 0;
+		font-family: inherit;
+		font-size: 0.6rem;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #11211e;
+	}
+
+	.pager-button.is-disabled {
+		color: rgb(17 33 30 / 30%);
+	}
+
+	.pager-index {
+		display: flex;
+		gap: 0.55rem;
+	}
+
+	.pager-index span {
+		font-size: 0.63rem;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		color: rgb(17 33 30 / 40%);
+	}
+
+	.pager-index .is-current {
+		color: #17cfb0;
+	}
+
+	.news-footer {
+		border-top: 1px solid rgb(17 33 30 / 10%);
+		padding: 2rem 1.6rem 2.1rem;
+	}
+
+	.news-footer-inner {
+		max-width: 1120px;
+		margin: 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.news-footer-copy {
+		margin: 0;
+		font-size: 0.56rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		color: rgb(17 33 30 / 44%);
+		text-transform: uppercase;
+	}
+
+	.news-footer-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.35rem;
+	}
+
+	.news-footer-links a {
+		text-decoration: none;
+		font-size: 0.58rem;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.news-footer-icons {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.news-footer-icons a {
+		display: inline-flex;
+		align-items: center;
+		color: rgb(17 33 30 / 40%);
+		text-decoration: none;
+	}
+
+	@media (max-width: 900px) {
+		.news-topbar-inner {
+			flex-wrap: wrap;
+			row-gap: 0.8rem;
+		}
+
+		.news-nav {
+			order: 3;
+			flex-wrap: wrap;
+			width: 100%;
+			gap: 0.55rem 1rem;
+		}
+
+		.news-main {
+			padding-top: 2.8rem;
+		}
+
+		.news-footer-inner {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.news-entry {
+			grid-template-columns: 1fr;
+			gap: 0.65rem;
+		}
+
+		.news-entry-body h2 {
+			font-size: clamp(1.45rem, 9vw, 2.2rem);
+		}
+
+		.news-gallery-item {
+			flex-basis: 45%;
+		}
+
+		.news-pagination {
+			flex-wrap: wrap;
+			gap: 0.7rem;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.news-page {
+			padding-bottom: 0.5rem;
+		}
+
+		.news-topbar {
+			padding: 1rem;
+		}
+
+		.news-main {
+			padding: 2.2rem 1rem 2.6rem;
+		}
+
+		.news-subline {
+			flex-wrap: wrap;
+			gap: 0.5rem;
+		}
+
+		.news-utility-links {
+			display: none;
+		}
+
+		.news-footer {
+			padding: 1.2rem 1rem 1.1rem;
+		}
+	}
+</style>
