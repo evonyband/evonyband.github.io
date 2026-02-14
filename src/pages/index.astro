@@ -1,130 +1,523 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const formatDate = (date: Date) =>
-	new Intl.DateTimeFormat('ja-JP', {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-	}).format(date);
-
-const newsEntries = (await getCollection('news', ({ data }) => data.published !== false)).sort(
-	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
-const latestNews = newsEntries.slice(0, 2);
-
-const releases = (await getCollection('releases')).sort(
-	(a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime(),
-);
-const latestRelease = releases[0];
-const latestMvRelease = releases.find((release) => Boolean(release.data.youtubeUrl));
+const heroImage =
+	'https://lh3.googleusercontent.com/aida-public/AB6AXuDR2wxa9QPshZi7XpYITneijuT31JLJheyRi7NKSIPXEE-QjZxn-TQ1qyh6KOyWN5L4PcAEoynh1X5BQh6KoZbQv6erUnwTnBHWzmfAwY_snjEnUpyPB260mEhEqHrhHtdXcL6QS4cwEDDJ-YoluUFJ99EzNSuhgZe-ffnZUFas7r2lrMRE-He7a0Frl5eidPTNFVIseQVpjNMF-Vpw-Al7sMwZmyGADyp_wY0hK5rzviDcMb6EY0BJtVOWKGGFzl7mhNuCDi8UyCc';
+const releaseImage =
+	'https://lh3.googleusercontent.com/aida-public/AB6AXuBjYITCAUSXg1X5GFnr4YvbhvSE5wG-sR4PWQDdzd0iFE3n0kHKU8AmCpu5WqLNk1UbYjv6NRfs1CKPvRlJtpJ3WHCW89HDQxT0PuUnhlIodyTx8zcSUGKs5DfyJbkGv8n3Zdfv3pxxsoGbDqu4OSgzeZWmw-bxGJtftSs-7q8FdpBhxxc29SRO9FvE9RyrwSAa7Qb7MJ20gDwRCXdmfRdFZa_LtdMzqhUFricORLgYKrf7x2eeKLdhnEpMqaXKHg2REb1jPmkrc8Y';
+const rituals = [
+	{ date: 'OCT 12', place: 'BERLIN, DE - BERGHAIN' },
+	{ date: 'OCT 15', place: 'LONDON, UK - THE UNDERWORLD' },
+	{ date: 'OCT 19', place: 'PARIS, FR - LA MACHINE' },
+];
 ---
 
-<BaseLayout title="Home" description="evony公式サイト。最新ニュースとリリース情報を掲載。">
-	<section class="hero">
-		<div class="hero-panel">
-			<p class="hero-meta">Official Artist Website</p>
-			<h1>EVONY</h1>
-			<p class="hero-lead">
-				余白と熱量を共存させるサウンドを目指し、リリース情報や映像作品を発信しています。
-			</p>
-			<div class="button-row">
-				<a class="button secondary" href="/news">News一覧へ</a>
-				<a class="button secondary" href="/music">Music一覧へ</a>
+<BaseLayout title="Home" description="Home page">
+	<div class="home-page">
+		<header class="home-header structured-border">
+			<div class="logo-cell">
+				<div class="logo-icon" aria-hidden="true">EV</div>
 			</div>
-		</div>
-		<div class="hero-artist">
-			<img src="/images/artist/evony-artist.svg" alt="evony artist visual" loading="lazy" />
-		</div>
-	</section>
+			<nav class="home-nav" aria-label="Primary">
+				<a class="active" href="/">HOME</a>
+				<a href="/news">NEWS</a>
+				<a href="/music">MUSIC</a>
+				<a href="/about">ABOUT</a>
+			</nav>
+			<div class="cta-cell">
+				<a class="listen-button" href="/music">LISTEN NOW</a>
+			</div>
+		</header>
 
-	<section class="section-block">
-		<div class="section-head">
-			<h2>Latest News</h2>
-			<a class="section-link" href="/news">全件を見る</a>
-		</div>
-		<div class="card-grid">
-			{
-				latestNews.map((entry) => (
-					<article class="card">
-						<p class="meta">
-							{formatDate(entry.data.date)} / {entry.data.category}
-						</p>
-						<h3>{entry.data.title}</h3>
-						<p class="summary">{entry.data.summary}</p>
-					</article>
-				))
-			}
-		</div>
-	</section>
+		<section class="hero-section">
+			<div class="hero-frame structured-border">
+				<img src={heroImage} alt="Indie band performing on stage" loading="lazy" />
+			</div>
+			<div class="hero-title-row">
+				<h1>THE VOID ECHO</h1>
+				<p>ESTABLISHED 2024 / BERLIN</p>
+			</div>
+		</section>
 
-	<section class="section-block">
-		<div class="section-head">
-			<h2>Latest Release</h2>
-			<a class="section-link" href="/music">全リリースを見る</a>
-		</div>
-		{
-			latestRelease && (
-				<article class="release-card">
-					<div class="release-cover">
-						<img src={latestRelease.data.cover} alt={`${latestRelease.data.title} cover`} loading="lazy" />
+		<main class="home-main">
+			<section class="structured-border release-panel">
+				<div class="panel-head">
+					<h2>LATEST RELEASE</h2>
+					<span>NEW ALBUM</span>
+				</div>
+				<div class="release-body">
+					<div class="cover-box structured-border">
+						<img src={releaseImage} alt="Abstract monochrome album art" loading="lazy" />
 					</div>
-					<div>
-						<div class="release-meta">
-							<span class="pill">{latestRelease.data.format.toUpperCase()}</span>
-							<span class="pill">{formatDate(latestRelease.data.releaseDate)}</span>
-							{latestRelease.data.catalog && <span class="pill">{latestRelease.data.catalog}</span>}
-						</div>
-						<h3>{latestRelease.data.title}</h3>
-						<p class="summary">{latestRelease.data.summary}</p>
-						<div class="button-row">
-							{latestRelease.data.streamingUrl && (
-								<a
-									class="button secondary"
-									href={latestRelease.data.streamingUrl}
-									target="_blank"
-									rel="noreferrer"
-								>
-									Streaming
-								</a>
-							)}
-							{latestRelease.data.youtubeUrl && (
-								<a
-									class="button secondary"
-									href={latestRelease.data.youtubeUrl}
-									target="_blank"
-									rel="noreferrer"
-								>
-									MV
-								</a>
-							)}
+					<div class="release-copy">
+						<h3>OBSIDIAN ECHOES</h3>
+						<p>
+							A structured journey through gothic industrial soundscapes. Explore the precision of
+							minimal arrangements and heavy atmosphere.
+						</p>
+						<div class="release-actions">
+							<a href="/music">SPOTIFY</a>
+							<a href="/music">BANDCAMP</a>
+							<a href="/music">VINYL</a>
 						</div>
 					</div>
-				</article>
-			)
-		}
-	</section>
+				</div>
+			</section>
 
-	<section class="section-block">
-		<div class="card">
-			<h2>Latest MV</h2>
-			{
-				latestMvRelease ? (
-					<>
-						<p class="summary">
-							最新MV: <strong>{latestMvRelease.data.title}</strong>
-						</p>
-						<div class="button-row">
-							<a class="button" href={latestMvRelease.data.youtubeUrl} target="_blank" rel="noreferrer">
-								YouTubeで見る
-							</a>
-						</div>
-					</>
-				) : (
-					<p class="summary">公開準備中です。更新をお待ちください。</p>
-				)
-			}
-		</div>
-	</section>
+			<div class="right-column">
+				<section class="structured-border rituals-panel">
+					<div class="panel-head single">
+						<h2>UPCOMING RITUALS</h2>
+					</div>
+					<ul class="ritual-list">
+						{
+							rituals.map((ritual) => (
+								<li>
+									<a href="/news">
+										<p>{ritual.date}</p>
+										<p>{ritual.place}</p>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+					<div class="ritual-foot">
+						<a href="/news">VIEW ALL DATES</a>
+					</div>
+				</section>
+
+				<section class="structured-border transmission">
+					<h2>TRANSMISSION</h2>
+					<p>JOIN THE INNER CIRCLE FOR UPDATES AND EXCLUSIVE RELEASES.</p>
+					<form class="join-form">
+						<input type="email" placeholder="EMAIL ADDRESS" aria-label="Email address" />
+						<button type="submit">JOIN</button>
+					</form>
+				</section>
+			</div>
+		</main>
+
+		<footer class="home-footer">
+			<div class="footer-left">
+				<div class="footer-icon" aria-hidden="true">EV</div>
+				<p>© 2024 THE VOID ECHO / INDEPENDENT</p>
+			</div>
+			<div class="footer-links">
+				<a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM</a>
+				<a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YOUTUBE</a>
+				<a href="https://open.spotify.com/" target="_blank" rel="noreferrer">SPOTIFY</a>
+				<a href="/about">CONTACT</a>
+			</div>
+		</footer>
+	</div>
 </BaseLayout>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&display=swap');
+
+	:global(body) {
+		background: #efefeb;
+	}
+
+	:global(.site-main.container) {
+		width: min(1260px, 95vw);
+		padding: 1.25rem 0 1.8rem;
+	}
+
+	:global(.site-header),
+	:global(.site-footer) {
+		display: none;
+	}
+
+	.home-page {
+		font-family: 'Work Sans', 'Noto Sans JP', sans-serif;
+		background: #f3f3f1;
+		border: 1px solid #d0d0cb;
+		padding: 1.15rem;
+		color: #2e2e31;
+	}
+
+	.structured-border {
+		border: 1px solid #ababaa;
+		background: #f3f3f1;
+	}
+
+	.home-header {
+		display: grid;
+		grid-template-columns: 1.2fr 2.4fr 1.2fr;
+	}
+
+	.logo-cell,
+	.cta-cell {
+		min-height: 3.3rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-right: 1px solid #ababaa;
+	}
+
+	.cta-cell {
+		border-right: 0;
+		border-left: 1px solid #ababaa;
+		padding: 0.3rem;
+	}
+
+	.logo-icon,
+	.footer-icon {
+		width: 1.6rem;
+		height: 1.6rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.8rem;
+		background: #303137;
+		color: #f4f4f1;
+	}
+
+	.home-nav {
+		display: flex;
+		align-items: center;
+		gap: 1.4rem;
+		padding: 0.6rem 0.9rem;
+	}
+
+	.home-nav a {
+		text-decoration: none;
+		font-size: 0.58rem;
+		font-weight: 900;
+		letter-spacing: 0.04em;
+		color: #222329;
+	}
+
+	.home-nav a.active {
+		color: #0f0f10;
+	}
+
+	.listen-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		text-decoration: none;
+		font-size: 0.62rem;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		color: #12231f;
+		background: #1bcdb1;
+	}
+
+	.hero-section {
+		margin-top: 1rem;
+	}
+
+	.hero-frame {
+		padding: 0.25rem;
+		background: #e6e7e6;
+	}
+
+	.hero-frame img {
+		width: 100%;
+		aspect-ratio: 21 / 9;
+		object-fit: cover;
+		background: #0f2432;
+	}
+
+	.hero-title-row {
+		margin-top: 0.55rem;
+		padding-bottom: 0.55rem;
+		border-bottom: 1px solid #ababaa;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.hero-title-row h1 {
+		margin: 0;
+		font-size: clamp(2rem, 6.5vw, 3.4rem);
+		font-weight: 900;
+		line-height: 0.95;
+		letter-spacing: -0.015em;
+	}
+
+	.hero-title-row p {
+		margin: 0;
+		font-size: 0.5rem;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		color: #6b6d72;
+	}
+
+	.home-main {
+		margin-top: 1rem;
+		display: grid;
+		grid-template-columns: 1.6fr 1fr;
+		gap: 0.9rem;
+	}
+
+	.panel-head {
+		padding: 0.5rem 0.65rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-bottom: 1px solid #ababaa;
+	}
+
+	.panel-head h2,
+	.transmission h2 {
+		margin: 0;
+		font-size: 0.72rem;
+		font-weight: 900;
+		letter-spacing: 0.04em;
+	}
+
+	.panel-head span {
+		font-size: 0.45rem;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		color: #1bcdb1;
+	}
+
+	.panel-head.single {
+		justify-content: flex-start;
+	}
+
+	.release-body {
+		padding: 0.7rem;
+		display: grid;
+		grid-template-columns: 1fr 1.3fr;
+		gap: 0.8rem;
+	}
+
+	.cover-box {
+		padding: 0.75rem;
+		display: grid;
+		place-items: center;
+	}
+
+	.cover-box img {
+		width: min(9rem, 100%);
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		filter: grayscale(1);
+	}
+
+	.release-copy h3 {
+		margin: 0 0 0.35rem;
+		font-size: clamp(1.1rem, 2.5vw, 1.85rem);
+		font-weight: 900;
+		line-height: 1.02;
+		letter-spacing: -0.02em;
+	}
+
+	.release-copy p {
+		margin: 0;
+		font-size: 0.68rem;
+		line-height: 1.55;
+		color: #646469;
+	}
+
+	.release-actions {
+		margin-top: 0.65rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
+
+	.release-actions a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 4.15rem;
+		padding: 0.23rem 0.46rem;
+		background: #32353c;
+		color: #f4f4f1;
+		text-decoration: none;
+		font-size: 0.45rem;
+		font-weight: 900;
+		letter-spacing: 0.04em;
+	}
+
+	.right-column {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+
+	.ritual-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ritual-list li {
+		border-bottom: 1px solid #ababaa;
+	}
+
+	.ritual-list a {
+		display: block;
+		padding: 0.45rem 0.65rem;
+		text-decoration: none;
+	}
+
+	.ritual-list p:first-child {
+		margin: 0;
+		font-size: 0.45rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: #72757b;
+	}
+
+	.ritual-list p:last-child {
+		margin: 0.1rem 0 0;
+		font-size: 0.58rem;
+		font-weight: 900;
+		letter-spacing: 0.02em;
+		color: #2b2d32;
+	}
+
+	.ritual-foot {
+		padding: 0.45rem 0.65rem;
+	}
+
+	.ritual-foot a {
+		text-decoration: none;
+		font-size: 0.48rem;
+		font-weight: 900;
+		letter-spacing: 0.07em;
+		color: #1bcdb1;
+	}
+
+	.transmission {
+		background: #1bcdb1;
+		padding: 0.7rem;
+	}
+
+	.transmission h2 {
+		margin-bottom: 0.45rem;
+	}
+
+	.transmission p {
+		margin: 0 0 0.65rem;
+		font-size: 0.5rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: #26675f;
+	}
+
+	.join-form {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.35rem;
+	}
+
+	.join-form input {
+		border: 1px solid #195c55;
+		padding: 0.28rem 0.35rem;
+		background: transparent;
+		font-size: 0.5rem;
+		font-weight: 700;
+		color: #173936;
+	}
+
+	.join-form input::placeholder {
+		color: #2f6f67;
+	}
+
+	.join-form button {
+		border: 1px solid #195c55;
+		background: #263b37;
+		color: #f4f4f1;
+		padding: 0.2rem 0.5rem;
+		font-size: 0.48rem;
+		font-weight: 900;
+		letter-spacing: 0.04em;
+	}
+
+	.home-footer {
+		margin-top: 1.1rem;
+		padding-top: 0.7rem;
+		border-top: 1px solid #ababaa;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.footer-left {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.footer-left p {
+		margin: 0;
+		font-size: 0.44rem;
+		font-weight: 900;
+		letter-spacing: 0.03em;
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 0.9rem;
+	}
+
+	.footer-links a {
+		text-decoration: none;
+		font-size: 0.45rem;
+		font-weight: 900;
+		color: #686b71;
+		letter-spacing: 0.05em;
+	}
+
+	@media (max-width: 900px) {
+		.home-header {
+			grid-template-columns: 1fr;
+		}
+
+		.logo-cell {
+			border-right: 0;
+			border-bottom: 1px solid #ababaa;
+		}
+
+		.cta-cell {
+			border-left: 0;
+			border-top: 1px solid #ababaa;
+		}
+
+		.home-main {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.home-page {
+			padding: 0.65rem;
+		}
+
+		.home-nav {
+			flex-wrap: wrap;
+			row-gap: 0.5rem;
+		}
+
+		.release-body {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-title-row {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.home-footer {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.footer-links {
+			flex-wrap: wrap;
+			gap: 0.5rem 0.8rem;
+		}
+	}
+</style>
