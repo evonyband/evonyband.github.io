@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
-import { socialLinks, utilityLinks } from '../data/site';
+import UnifiedFooter from '../components/UnifiedFooter.astro';
 
 const newsEntries = (await getCollection('news', ({ data }) => data.published)).sort(
 	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -17,7 +17,7 @@ const formatDate = (date: Date) =>
 
 const categoryActions = {
 	Announcement: { label: 'OPEN MUSIC', href: '/music', icon: 'library_music' },
-	Studio: { label: 'WATCH CHANNEL', href: socialLinks.youtube, icon: 'play_circle' },
+	Studio: { label: 'WATCH CHANNEL', href: '/music', icon: 'play_circle' },
 	Message: { label: 'ABOUT EVONY', href: '/about', icon: 'person' },
 } as const;
 
@@ -91,24 +91,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 			</div>
 		</main>
 
-		<footer class="news-footer">
-			<div class="news-footer-inner">
-				<p class="news-footer-copy">© {new Date().getFullYear()} EVONY. ALL RIGHTS RESERVED.</p>
-				<div class="news-footer-links">
-					<a href={utilityLinks.newsletter}>Newsletter</a>
-					<a href={utilityLinks.privacy}>Privacy</a>
-					<a href={utilityLinks.pressKit}>Press Kit</a>
-				</div>
-				<div class="news-footer-icons">
-					<a href={socialLinks.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
-						<span class="material-symbols-outlined" aria-hidden="true">language</span>
-					</a>
-					<a href={socialLinks.x} target="_blank" rel="noreferrer" aria-label="X">
-						<span class="material-symbols-outlined" aria-hidden="true">share</span>
-					</a>
-				</div>
-			</div>
-		</footer>
+		<UnifiedFooter />
 	</div>
 </BaseLayout>
 
@@ -326,64 +309,9 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		color: #17cfb0;
 	}
 
-	.news-footer {
-		border-top: 1px solid rgb(17 33 30 / 10%);
-		padding: 2rem 1.6rem 2.1rem;
-	}
-
-	.news-footer-inner {
-		max-width: 1120px;
-		margin: 0 auto;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-
-	.news-footer-copy {
-		margin: 0;
-		font-size: 0.56rem;
-		font-weight: 700;
-		letter-spacing: 0.05em;
-		color: rgb(17 33 30 / 44%);
-		text-transform: uppercase;
-	}
-
-	.news-footer-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.35rem;
-	}
-
-	.news-footer-links a {
-		text-decoration: none;
-		font-size: 0.58rem;
-		font-weight: 900;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.news-footer-icons {
-		display: flex;
-		align-items: center;
-		gap: 0.55rem;
-	}
-
-	.news-footer-icons a {
-		display: inline-flex;
-		align-items: center;
-		color: rgb(17 33 30 / 40%);
-		text-decoration: none;
-	}
-
 	@media (max-width: 900px) {
 		.news-main {
 			padding-top: 2.8rem;
-		}
-
-		.news-footer-inner {
-			flex-direction: column;
-			align-items: flex-start;
 		}
 	}
 
@@ -421,8 +349,5 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 			gap: 0.5rem;
 		}
 
-		.news-footer {
-			padding: 1.2rem 1rem 1.1rem;
-		}
 	}
 </style>

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import HomeHeader from '../components/HomeHeader.astro';
+import UnifiedFooter from '../components/UnifiedFooter.astro';
 import { ctaLinks, siteProfile } from '../data/site';
 
 const heroImage = '/images/artist/evony-artist.svg';
@@ -400,7 +401,8 @@ const listenUrl = releases[0]?.data.streamingUrl ?? '/music';
 					<p>ロゴ・アーティストビジュアル・カバー画像はこのサイト内の公式素材を利用してください。</p>
 					<a href="/images/logo/evony-logo.svg" target="_blank" rel="noreferrer">Download Logo (SVG)</a>
 				</div>
-			</div>
-		</section>
-	</body>
-</html>
+				</div>
+			</section>
+			<UnifiedFooter />
+		</body>
+	</html>

@@ -1,0 +1,119 @@
+---
+import { socialLinks } from '../data/site';
+
+const iconMap = {
+	x: {
+		viewBox: '0 0 24 24',
+		path: 'M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.64 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z',
+	},
+	instagram: {
+		viewBox: '0 0 24 24',
+		path: 'M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5c3.176 0 5.75-2.574 5.75-5.75v-8.5C22 4.574 19.426 2 16.25 2zm0 1.8h8.5a3.95 3.95 0 0 1 3.95 3.95v8.5a3.95 3.95 0 0 1-3.95 3.95h-8.5a3.95 3.95 0 0 1-3.95-3.95v-8.5A3.95 3.95 0 0 1 7.75 3.8m8.9 1.55a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7M12 6.5A5.5 5.5 0 1 0 17.5 12 5.5 5.5 0 0 0 12 6.5m0 1.8A3.7 3.7 0 1 1 8.3 12 3.7 3.7 0 0 1 12 8.3',
+	},
+	youtube: {
+		viewBox: '0 0 24 24',
+		path: 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8M9.7 15.5V8.5l6.3 3.5z',
+	},
+	apple: {
+		viewBox: '0 0 24 24',
+		path: 'M16.4 13.2c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-2-3.5-2-.8-.1-1.9.4-2.5.4-.7 0-1.6-.4-2.7-.4-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.2 1.1 8.4.8 1 1.6 2.1 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.6.7 2.8.7 1.2 0 1.9-1 2.7-2.1.9-1.2 1.2-2.4 1.2-2.5 0 0-2.3-.9-2.3-3.2zm-2.4-7.1c.6-.8 1-1.9.9-3-.9 0-2.1.6-2.7 1.4-.6.7-1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3z',
+	},
+	spotify: {
+		viewBox: '0 0 24 24',
+		path: 'M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0m5.493 17.338a.748.748 0 0 1-1.029.247c-2.82-1.722-6.368-2.112-10.544-1.16a.75.75 0 1 1-.334-1.463c4.57-1.044 8.494-.598 11.66 1.336a.748.748 0 0 1 .247 1.04Zm1.47-3.27a.936.936 0 0 1-1.287.308c-3.229-1.985-8.152-2.56-11.97-1.398a.937.937 0 1 1-.546-1.793c4.361-1.325 9.784-.684 13.497 1.599a.936.936 0 0 1 .306 1.285Zm.126-3.403c-3.872-2.3-10.264-2.512-13.96-1.363a1.124 1.124 0 1 1-.668-2.147c4.241-1.321 11.298-1.065 15.777 1.595a1.124 1.124 0 1 1-1.149 1.915Z',
+	},
+} as const;
+
+const links = [
+	{ href: socialLinks.x, label: 'X', icon: 'x', external: true },
+	{ href: socialLinks.instagram, label: 'Instagram', icon: 'instagram', external: true },
+	{ href: socialLinks.youtube, label: 'YouTube', icon: 'youtube', external: true },
+	{ href: '/music', label: 'Apple Music', icon: 'apple', external: false },
+	{ href: '/music', label: 'Streaming', icon: 'spotify', external: false },
+] as const;
+---
+
+<footer class="unified-footer">
+	<div class="unified-footer-inner">
+		<ul class="unified-footer-icons">
+			{
+				links.map((item) => (
+					<li>
+						<a
+							class="icon-link"
+							href={item.href}
+							aria-label={item.label}
+							target={item.external ? '_blank' : undefined}
+							rel={item.external ? 'noreferrer' : undefined}
+						>
+							<svg viewBox={iconMap[item.icon].viewBox} aria-hidden="true">
+								<path d={iconMap[item.icon].path}></path>
+							</svg>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<p class="footer-copy">@2026 evony</p>
+	</div>
+</footer>
+
+<style>
+	.unified-footer {
+		margin-top: 1.2rem;
+		background: #121316;
+		border-top: 1px solid #21242a;
+		color: #f6f5ef;
+	}
+
+	.unified-footer-inner {
+		min-height: 9.6rem;
+		padding: 2rem 1rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.72rem;
+	}
+
+	.unified-footer-icons {
+		list-style: none;
+		margin: 0 0 0.25rem;
+		padding: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+	}
+
+	.icon-link {
+		width: 2.5rem;
+		height: 2.5rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: #f6f5ef;
+		opacity: 0.92;
+		text-decoration: none;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+
+	.icon-link:hover {
+		opacity: 1;
+		transform: translateY(-1px);
+	}
+
+	.icon-link svg {
+		width: 1.45rem;
+		height: 1.45rem;
+		display: block;
+		fill: currentColor;
+	}
+
+	.footer-copy {
+		margin: 0;
+		font-size: 0.78rem;
+		line-height: 1.25;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+	}
+</style>

@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
-import { socialLinks, siteProfile, utilityLinks } from '../data/site';
+import UnifiedFooter from '../components/UnifiedFooter.astro';
+import { siteProfile } from '../data/site';
 
 const heroImage = '/images/artist/evony-artist.svg';
 
@@ -105,18 +106,7 @@ const formatNewsDate = (date: Date) =>
 			</div>
 		</main>
 
-		<footer class="home-footer">
-			<div class="footer-left">
-				<div class="footer-icon" aria-hidden="true">EV</div>
-				<p>© {new Date().getFullYear()} {siteProfile.name} / INDEPENDENT</p>
-			</div>
-			<div class="footer-links">
-				<a href={socialLinks.instagram} target="_blank" rel="noreferrer">INSTAGRAM</a>
-				<a href={socialLinks.youtube} target="_blank" rel="noreferrer">YOUTUBE</a>
-				<a href="/music">MUSIC</a>
-				<a href={utilityLinks.contact}>CONTACT</a>
-			</div>
-		</footer>
+		<UnifiedFooter />
 	</div>
 </BaseLayout>
 
@@ -148,17 +138,6 @@ const formatNewsDate = (date: Date) =>
 	.structured-border {
 		border: 1px solid #ababaa;
 		background: #f3f3f1;
-	}
-
-	.footer-icon {
-		width: 1.6rem;
-		height: 1.6rem;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 0.8rem;
-		background: #303137;
-		color: #f4f4f1;
 	}
 
 	.hero-section {
@@ -342,42 +321,6 @@ const formatNewsDate = (date: Date) =>
 		color: #1bcdb1;
 	}
 
-	.home-footer {
-		margin-top: 1.1rem;
-		padding-top: 0.7rem;
-		border-top: 1px solid #ababaa;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-
-	.footer-left {
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-	}
-
-	.footer-left p {
-		margin: 0;
-		font-size: 0.44rem;
-		font-weight: 900;
-		letter-spacing: 0.03em;
-	}
-
-	.footer-links {
-		display: flex;
-		gap: 0.9rem;
-	}
-
-	.footer-links a {
-		text-decoration: none;
-		font-size: 0.45rem;
-		font-weight: 900;
-		color: #686b71;
-		letter-spacing: 0.05em;
-	}
-
 	@media (max-width: 900px) {
 		.home-main {
 			grid-template-columns: 1fr;
@@ -398,14 +341,5 @@ const formatNewsDate = (date: Date) =>
 			align-items: flex-start;
 		}
 
-		.home-footer {
-			flex-direction: column;
-			align-items: flex-start;
-		}
-
-		.footer-links {
-			flex-wrap: wrap;
-			gap: 0.5rem 0.8rem;
-		}
 	}
 </style>
