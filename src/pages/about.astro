@@ -1,16 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
 import HomeHeader from '../components/HomeHeader.astro';
+import { ctaLinks, siteProfile } from '../data/site';
 
-const heroImage =
-	'https://lh3.googleusercontent.com/aida-public/AB6AXuBJTtUQL6LY1K-M6y-NLq14DtiHzCuaaA8NU13BJwbPFyV45NRFOhXFlqUExebPIPA0UOE3myFTMhN8zHzvaZcN-dLYRtO7iiiGtGMagDwEUZEVblY9d4TDYhSWZu9WtdDgnKrYp3Zp1dCJRmcNvxIyUNi1Na-em36cuTWdwg7EVCJwBkIXOY-GpDZqZo9ckXCMI_fY9iQ08nSl7zINX8IKu1OjmK5xnS5692AgXIpZkZey8hgezFQ0eW7uzUXIAFzcvXdLn4O2ufQ';
+const heroImage = '/images/artist/evony-artist.svg';
+
+const releases = (await getCollection('releases')).sort(
+	(a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime(),
+);
+const listenUrl = releases[0]?.data.streamingUrl ?? '/music';
 ---
 
-<html lang="en">
+<html lang="ja">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="The Sonic Collective About page" />
-		<title>About | The Band</title>
+		<meta name="description" content="EVONY のプロフィールとサウンドコンセプト" />
+		<title>About | EVONY</title>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -121,6 +127,9 @@ const heroImage =
 			}
 
 			.story-button {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
 				padding: 0.95rem 1.45rem;
 				border: 1px solid color-mix(in srgb, #000 11%, transparent 89%);
 				background: #fff;
@@ -239,6 +248,32 @@ const heroImage =
 				color: var(--muted);
 			}
 
+			.policy-note {
+				margin-top: 2.4rem;
+				padding-top: 1.2rem;
+				border-top: 1px solid color-mix(in srgb, var(--primary) 20%, transparent 80%);
+			}
+
+			.policy-note h3 {
+				margin: 0 0 0.6rem;
+				font-size: 1.18rem;
+			}
+
+			.policy-note p {
+				margin: 0 0 0.9rem;
+				color: var(--muted);
+			}
+
+			.policy-note a {
+				font-size: 0.78rem;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				text-decoration: underline;
+				text-underline-offset: 0.16em;
+				color: #0f1c1a;
+			}
+
 			@media (max-width: 980px) {
 				.hero {
 					grid-template-columns: 1fr;
@@ -293,26 +328,23 @@ const heroImage =
 		<main class="page-main">
 			<section class="hero">
 				<div class="hero-copy">
-					<span class="hero-kicker">Established 2018</span>
-					<h1 class="hero-title">The<br />Sonic<br />Collective</h1>
+					<span class="hero-kicker">{`Established ${siteProfile.established}`}</span>
+					<h1 class="hero-title">{siteProfile.name}</h1>
 					<div class="hero-text">
 						<p>
-							Born in the sun-drenched attic of an abandoned textile factory, The Sonic Collective is
-							less of a band and more of a conversation between analog pasts and digital futures.
+							EVONY は、アナログな温度感とデジタルな質感を同居させるサウンドプロジェクトです。
 						</p>
 						<p>
-							Our journey began with a single shared vision: to capture the raw, unpolished energy of
-							a live room while embracing the meticulous textures of modern production. What started as
-							late-night experimentation has evolved into a global community of listeners seeking
-							something authentic.
+							静かな余白と推進力のあるビートを軸に、リリースごとに異なる情景を描いています。
+							最新情報は News、音源は Music で随時更新しています。
 						</p>
 					</div>
 					<div class="hero-actions">
-						<button class="listen-button" type="button">
-							Listen on Spotify
+						<a class="listen-button" href={listenUrl} target="_blank" rel="noreferrer">
+							Listen Now
 							<span class="button-dot" aria-hidden="true"></span>
-						</button>
-						<button class="story-button" type="button">Our Story</button>
+						</a>
+						<a class="story-button" href={ctaLinks.story}>Our Story</a>
 					</div>
 				</div>
 				<div class="hero-media">
@@ -325,7 +357,7 @@ const heroImage =
 			</section>
 		</main>
 
-		<section class="sound-section">
+		<section id="site-policy" class="sound-section">
 			<div class="page-main">
 				<div class="sound-head">
 					<h2>The Sound</h2>
@@ -362,6 +394,11 @@ const heroImage =
 							listener right in the center of the room.
 						</p>
 					</article>
+				</div>
+				<div id="press-kit" class="policy-note">
+					<h3>Press Kit</h3>
+					<p>ロゴ・アーティストビジュアル・カバー画像はこのサイト内の公式素材を利用してください。</p>
+					<a href="/images/logo/evony-logo.svg" target="_blank" rel="noreferrer">Download Logo (SVG)</a>
 				</div>
 			</div>
 		</section>

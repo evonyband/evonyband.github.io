@@ -1,29 +1,49 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
+import { socialLinks, siteProfile, utilityLinks } from '../data/site';
 
-const heroImage =
-	'https://lh3.googleusercontent.com/aida-public/AB6AXuDR2wxa9QPshZi7XpYITneijuT31JLJheyRi7NKSIPXEE-QjZxn-TQ1qyh6KOyWN5L4PcAEoynh1X5BQh6KoZbQv6erUnwTnBHWzmfAwY_snjEnUpyPB260mEhEqHrhHtdXcL6QS4cwEDDJ-YoluUFJ99EzNSuhgZe-ffnZUFas7r2lrMRE-He7a0Frl5eidPTNFVIseQVpjNMF-Vpw-Al7sMwZmyGADyp_wY0hK5rzviDcMb6EY0BJtVOWKGGFzl7mhNuCDi8UyCc';
-const releaseImage =
-	'https://lh3.googleusercontent.com/aida-public/AB6AXuBjYITCAUSXg1X5GFnr4YvbhvSE5wG-sR4PWQDdzd0iFE3n0kHKU8AmCpu5WqLNk1UbYjv6NRfs1CKPvRlJtpJ3WHCW89HDQxT0PuUnhlIodyTx8zcSUGKs5DfyJbkGv8n3Zdfv3pxxsoGbDqu4OSgzeZWmw-bxGJtftSs-7q8FdpBhxxc29SRO9FvE9RyrwSAa7Qb7MJ20gDwRCXdmfRdFZa_LtdMzqhUFricORLgYKrf7x2eeKLdhnEpMqaXKHg2REb1jPmkrc8Y';
-const rituals = [
-	{ date: 'OCT 12', place: 'BERLIN, DE - BERGHAIN' },
-	{ date: 'OCT 15', place: 'LONDON, UK - THE UNDERWORLD' },
-	{ date: 'OCT 19', place: 'PARIS, FR - LA MACHINE' },
-];
+const heroImage = '/images/artist/evony-artist.svg';
+
+const releases = (await getCollection('releases')).sort(
+	(a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime(),
+);
+const latestRelease = releases[0];
+
+const latestNews = (await getCollection('news', ({ data }) => data.published))
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+	.slice(0, 3);
+
+const formatLabelMap = {
+	single: 'NEW SINGLE',
+	ep: 'NEW EP',
+	album: 'NEW ALBUM',
+	video: 'NEW VIDEO',
+} as const;
+
+const releaseLinks = [
+	latestRelease?.data.streamingUrl && { href: latestRelease.data.streamingUrl, label: 'STREAMING' },
+	latestRelease?.data.youtubeUrl && { href: latestRelease.data.youtubeUrl, label: 'YOUTUBE' },
+	{ href: '/music', label: 'MUSIC PAGE' },
+].filter((item): item is { href: string; label: string } => Boolean(item));
+
+const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
+const formatNewsDate = (date: Date) =>
+	date.toLocaleDateString('en-US', { month: 'short', day: '2-digit' }).toUpperCase();
 ---
 
-<BaseLayout title="Home" description="Home page">
+<BaseLayout title="Home" description="EVONY official site">
 	<div class="home-page">
 		<HomeHeader currentPath={Astro.url.pathname} />
 
 		<section class="hero-section">
 			<div class="hero-frame structured-border">
-				<img src={heroImage} alt="Indie band performing on stage" loading="lazy" />
+				<img src={heroImage} alt={`${siteProfile.name} artist visual`} loading="lazy" />
 			</div>
 			<div class="hero-title-row">
-				<h1>THE VOID ECHO</h1>
-				<p>ESTABLISHED 2024 / BERLIN</p>
+				<h1>{siteProfile.name}</h1>
+				<p>{`ESTABLISHED ${siteProfile.established} / ${siteProfile.location}`}</p>
 			</div>
 		</section>
 
@@ -31,20 +51,31 @@ const rituals = [
 			<section class="structured-border release-panel">
 				<div class="panel-head">
 					<h2>LATEST RELEASE</h2>
-					<span>NEW ALBUM</span>
+					<span>{latestRelease ? formatLabelMap[latestRelease.data.format] : 'UPDATING'}</span>
 				</div>
 				<div class="release-body">
 					<div class="cover-box structured-border">
-						<img src={releaseImage} alt="Abstract monochrome album art" loading="lazy" />
+						<img
+							src={latestRelease?.data.cover ?? '/images/covers/harbor-lines.svg'}
+							alt={`${latestRelease?.data.title ?? 'Latest release'} cover`}
+							loading="lazy"
+						/>
 					</div>
 					<div class="release-copy">
-						<h3>OBSIDIAN ECHOES</h3>
-						<p>
-							A structured journey through gothic industrial soundscapes. Explore the precision of
-							minimal arrangements and heavy atmosphere.
-						</p>
+						<h3>{latestRelease?.data.title ?? 'New release coming soon'}</h3>
+						<p>{latestRelease?.data.summary ?? '最新リリース情報を準備中です。'}</p>
 						<div class="release-actions">
-							<a href="https://open.spotify.com/" target="_blank" rel="noreferrer">SPOTIFY</a>
+							{
+								releaseLinks.map((link) => (
+									<a
+										href={link.href}
+										target={isExternal(link.href) ? '_blank' : undefined}
+										rel={isExternal(link.href) ? 'noreferrer' : undefined}
+									>
+										{link.label}
+									</a>
+								))
+							}
 						</div>
 					</div>
 				</div>
@@ -53,37 +84,37 @@ const rituals = [
 			<div class="right-column">
 				<section class="structured-border rituals-panel">
 					<div class="panel-head single">
-						<h2>UPCOMING RITUALS</h2>
+						<h2>LATEST NEWS</h2>
 					</div>
 					<ul class="ritual-list">
 						{
-							rituals.map((ritual) => (
+							latestNews.map((item) => (
 								<li>
-									<a href="/news">
-										<p>{ritual.date}</p>
-										<p>{ritual.place}</p>
+									<a href={`/news#news-${item.id}`}>
+										<p>{formatNewsDate(item.data.date)}</p>
+										<p>{item.data.title}</p>
 									</a>
 								</li>
 							))
 						}
 					</ul>
 					<div class="ritual-foot">
-						<a href="/news">VIEW ALL DATES</a>
+						<a href="/news">VIEW ALL NEWS</a>
 					</div>
 				</section>
 			</div>
-			</main>
+		</main>
 
 		<footer class="home-footer">
 			<div class="footer-left">
 				<div class="footer-icon" aria-hidden="true">EV</div>
-				<p>© 2024 THE VOID ECHO / INDEPENDENT</p>
+				<p>© {new Date().getFullYear()} {siteProfile.name} / INDEPENDENT</p>
 			</div>
 			<div class="footer-links">
-				<a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM</a>
-				<a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YOUTUBE</a>
-				<a href="https://open.spotify.com/" target="_blank" rel="noreferrer">SPOTIFY</a>
-				<a href="/about">CONTACT</a>
+				<a href={socialLinks.instagram} target="_blank" rel="noreferrer">INSTAGRAM</a>
+				<a href={socialLinks.youtube} target="_blank" rel="noreferrer">YOUTUBE</a>
+				<a href="/music">MUSIC</a>
+				<a href={utilityLinks.contact}>CONTACT</a>
 			</div>
 		</footer>
 	</div>

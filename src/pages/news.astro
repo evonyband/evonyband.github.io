@@ -1,145 +1,109 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
+import { socialLinks, utilityLinks } from '../data/site';
+
+const newsEntries = (await getCollection('news', ({ data }) => data.published)).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const formatDate = (date: Date) =>
+	date.toLocaleDateString('en-US', {
+		month: 'short',
+		day: '2-digit',
+		year: 'numeric',
+	});
+
+const categoryActions = {
+	Announcement: { label: 'OPEN MUSIC', href: '/music', icon: 'library_music' },
+	Studio: { label: 'WATCH CHANNEL', href: socialLinks.youtube, icon: 'play_circle' },
+	Message: { label: 'ABOUT EVONY', href: '/about', icon: 'person' },
+} as const;
+
+const getAction = (category: string) =>
+	(categoryActions as Record<string, { label: string; href: string; icon: string }>)[category] ?? {
+		label: 'READ NEWS',
+		href: '/news',
+		icon: 'arrow_forward',
+	};
+
+const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 ---
 
-<BaseLayout title="News" description="Latest updates from the studio and the road.">
+<BaseLayout title="News" description="Latest updates from EVONY.">
 	<div class="news-page">
 		<HomeHeader currentPath={Astro.url.pathname} />
 
-		<main class="news-main">
+		<main id="news-top" class="news-main">
 			<section class="news-hero">
 				<h1>News</h1>
 				<div class="news-subline">
 					<span class="subline-mark" aria-hidden="true"></span>
-					<p>Latest updates from the studio and the road.</p>
+					<p>Latest updates from EVONY.</p>
 				</div>
 			</section>
 
 			<section class="news-list">
-				<article class="news-entry">
-					<div class="news-entry-date">
-						<span>May 20, 2024</span>
-					</div>
-					<div class="news-entry-body">
-						<h2>European Autumn Tour Dates Revealed</h2>
-						<p>
-							We are thrilled to announce a 15-date headline tour across Europe this coming October and
-							November. Starting in Berlin and ending at London&apos;s Brixton Academy, we&apos;ll be
-							bringing a completely new stage production and debuting songs from our upcoming third record.
-							Tickets go on sale this Friday at 10 AM local time.
-						</p>
-						<a href="#" class="news-action">
-							Read Full Details
-							<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-						</a>
-					</div>
-				</article>
-
-				<article class="news-entry">
-					<div class="news-entry-date">
-						<span>April 15, 2024</span>
-					</div>
-					<div class="news-entry-body">
-						<h2>New Single &apos;Echoes in the Hall&apos; Out Now</h2>
-						<div class="news-media-wide">
-							<img
-								src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyIdRsrnTMccQReEHVIqygFZkzLpPeuGdie9B6rB662mlRGEUKSzwMNVi3Chzy6YSMsj5WE4HyYTu_lMHOSJGbECGrU_PJfMZn4Uqpv1_Mt6vYRVJh7PMTPKDSpWaWNWdCCmKlUnblmFnPxI1XZfymbgaXk-7RdDjHNah4hKXEapLpxxj1uo4ihkTzyyrpwS5zEPjRFiDEGr4IfMOLcRDByI66V_eO5W8t-1qO4mOBvRpzAEIBgKaOddl773Sk74EE8J2hodxEW1Y"
-								alt="Blurred aesthetic photo of a band performing on stage"
-								loading="lazy"
-							/>
-						</div>
-						<p>
-							Our new single is finally here, produced by Martha Riley and recorded at The Echo Chamber
-							in Seattle. It&apos;s a song about the spaces we leave behind. You can stream it now on all
-							platforms or watch the official music video directed by Sam Veda.
-						</p>
-						<div class="news-link-row">
-							<a href="#" class="news-action">Listen Now</a>
-							<a href="#" class="news-secondary-link">Watch Video</a>
-						</div>
-					</div>
-				</article>
-
-				<article class="news-entry">
-					<div class="news-entry-date">
-						<span>March 22, 2024</span>
-					</div>
-					<div class="news-entry-body">
-						<h2>Limited Edition Vinyl Re-issue</h2>
-						<p>
-							The debut self-titled EP is getting its first vinyl press in five years. We&apos;ve opted for
-							a &apos;Static Gray&apos; marbled 180g heavyweight vinyl, limited to 500 hand-numbered copies.
-							Available exclusively through our webstore.
-						</p>
-						<a href="#" class="news-action">
-							Pre-order Store
-							<span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
-						</a>
-					</div>
-				</article>
-
-				<article class="news-entry news-entry-last">
-					<div class="news-entry-date">
-						<span>February 10, 2024</span>
-					</div>
-					<div class="news-entry-body">
-						<h2>Studio Update: Day 45</h2>
-						<p>
-							Drum tracking is complete. We&apos;ve spent the last week experimenting with tape loops and
-							analog synths. The vibe is significantly heavier than anything we&apos;ve done before.
-							Looking forward to sharing this sonic evolution with you all soon.
-						</p>
-						<div class="news-gallery">
-							<div class="news-gallery-item">
-								<img
-									src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQEJgt2Yk3faccnQNsQ4O898GVN4Xx_76v-LLkY5GyKTidBh2wx1CLX1sMC_g-KxlNPh-dFNN_OQK32bRQF3tOYrns7mc_OCBgYuP_fzIJrAPKFO9JB-ATdhR4IPPA-yrZK_sJYDNO138DAI6uELIslzLHI_ioYS_Dnko38Srp0kpSMqKX9UaQff_viGaQxH-i6CKN-WFdZxUWCq3lGlLwZNiWG7YjBQJN7KWYDLUks-VJgiwAvWbAISFJh7HeSnYe9s_lbY2UejU"
-									alt="Close up of an analog recording studio desk"
-									loading="lazy"
-								/>
-							</div>
-							<div class="news-gallery-item">
-								<img
-									src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjy9V1WsnA83ugmrVs4uqsDTg_UpmkyQontqTNk6AOqglPMiYANfopgh2NlnqXOjvjQ3LoPWEb5gumcNyar7TnSgwWX29S748cUKXv6yPyvtKnuczkp3nFzMcrETcJdQzRhpbRA0u2dDQGjl5zLLqUgOggTW23vXw5wtN5dQt9ETbewCOSrf1OXlRNTFvss9_HzKnxavyg8Zg0h8FF4G-LEzbQSau7zDeN1WvUXcDJ-gQh5iDISEAccOxCrbuZfYa3y1S5C-Q4IOA"
-									alt="Microphone in a dark recording studio"
-									loading="lazy"
-								/>
-							</div>
-						</div>
-					</div>
-				</article>
+				{
+					newsEntries.map((entry, index) => {
+						const action = getAction(entry.data.category);
+						return (
+							<article
+								id={`news-${entry.id}`}
+								class={`news-entry ${index === newsEntries.length - 1 ? 'news-entry-last' : ''}`}
+							>
+								<div class="news-entry-date">
+									<span>{formatDate(entry.data.date)}</span>
+								</div>
+								<div class="news-entry-body">
+									<h2>{entry.data.title}</h2>
+									<p>{entry.data.summary}</p>
+									<a
+										href={action.href}
+										target={isExternal(action.href) ? '_blank' : undefined}
+										rel={isExternal(action.href) ? 'noreferrer' : undefined}
+										class="news-action"
+									>
+										{action.label}
+										<span class="material-symbols-outlined" aria-hidden="true">{action.icon}</span>
+									</a>
+								</div>
+							</article>
+						);
+					})
+				}
 			</section>
 
 			<div class="news-pagination">
-				<button class="pager-button is-disabled" type="button" disabled>
+				<a class="pager-button" href="#news-top">
 					<span class="material-symbols-outlined" aria-hidden="true">west</span>
-					Previous
-				</button>
+					Top
+				</a>
 				<div class="pager-index" aria-label="Pagination">
-					<span class="is-current">01</span>
-					<span>02</span>
-					<span>03</span>
+					<span class="is-current">{String(newsEntries.length).padStart(2, '0')}</span>
+					<span>POSTS</span>
 				</div>
-				<button class="pager-button" type="button">
-					Next
+				<a class="pager-button" href="/music">
+					Music
 					<span class="material-symbols-outlined" aria-hidden="true">east</span>
-				</button>
+				</a>
 			</div>
 		</main>
 
 		<footer class="news-footer">
 			<div class="news-footer-inner">
-				<p class="news-footer-copy">© 2024 INDIE BAND. ALL RIGHTS RESERVED.</p>
+				<p class="news-footer-copy">© {new Date().getFullYear()} EVONY. ALL RIGHTS RESERVED.</p>
 				<div class="news-footer-links">
-					<a href="#">Newsletter</a>
-					<a href="#">Privacy</a>
-					<a href="#">Press Kit</a>
+					<a href={utilityLinks.newsletter}>Newsletter</a>
+					<a href={utilityLinks.privacy}>Privacy</a>
+					<a href={utilityLinks.pressKit}>Press Kit</a>
 				</div>
 				<div class="news-footer-icons">
-					<a href="#" aria-label="Language">
+					<a href={socialLinks.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
 						<span class="material-symbols-outlined" aria-hidden="true">language</span>
 					</a>
-					<a href="#" aria-label="Share">
+					<a href={socialLinks.x} target="_blank" rel="noreferrer" aria-label="X">
 						<span class="material-symbols-outlined" aria-hidden="true">share</span>
 					</a>
 				</div>
@@ -339,6 +303,7 @@ import HomeHeader from '../components/HomeHeader.astro';
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: #11211e;
+		text-decoration: none;
 	}
 
 	.pager-button.is-disabled {
