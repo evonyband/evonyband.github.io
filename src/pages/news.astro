@@ -1,34 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHeader from '../components/HomeHeader.astro';
 ---
 
 <BaseLayout title="News" description="Latest updates from the studio and the road.">
 	<div class="news-page">
-		<header class="news-topbar">
-			<div class="news-topbar-inner">
-				<a class="news-brand" href="/" aria-label="Indie Band Home">
-					<span class="material-symbols-outlined brand-icon" aria-hidden="true">blur_on</span>
-					<span class="brand-text">INDIE BAND</span>
-				</a>
-
-				<nav class="news-nav" aria-label="Primary navigation">
-					<a href="/">Home</a>
-					<a href="/news" class="is-active">News</a>
-					<a href="#">Tour</a>
-					<a href="#">Store</a>
-					<a href="/about">Contact</a>
-				</nav>
-
-				<div class="news-utility-links" aria-label="Utility links">
-					<a href="#" aria-label="Music">
-						<span class="material-symbols-outlined" aria-hidden="true">music_note</span>
-					</a>
-					<a href="#" aria-label="Podcasts">
-						<span class="material-symbols-outlined" aria-hidden="true">podcasts</span>
-					</a>
-				</div>
-			</div>
-		</header>
+		<HomeHeader currentPath={Astro.url.pathname} />
 
 		<main class="news-main">
 			<section class="news-hero">
@@ -194,71 +171,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		border: 1px solid #d0d0cb;
 		color: #11211e;
 		font-family: 'Work Sans', 'Noto Sans JP', sans-serif;
-	}
-
-	.news-topbar {
-		border-bottom: 1px solid rgb(17 33 30 / 10%);
-		padding: 1.25rem 1.6rem;
-	}
-
-	.news-topbar-inner {
-		max-width: 1120px;
-		margin: 0 auto;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-
-	.news-brand {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		text-decoration: none;
-	}
-
-	.brand-icon {
-		font-size: 1.5rem;
-		color: #17cfb0;
-	}
-
-	.brand-text {
-		font-size: 0.76rem;
-		font-weight: 900;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-	}
-
-	.news-nav {
-		display: flex;
-		align-items: center;
-		gap: 1.35rem;
-	}
-
-	.news-nav a {
-		text-decoration: none;
-		font-size: 0.58rem;
-		font-weight: 900;
-		letter-spacing: 0.07em;
-		text-transform: uppercase;
-		color: rgb(17 33 30 / 80%);
-	}
-
-	.news-nav a.is-active {
-		color: #17cfb0;
-	}
-
-	.news-utility-links {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-	}
-
-	.news-utility-links a {
-		display: inline-flex;
-		align-items: center;
-		color: rgb(17 33 30 / 70%);
-		text-decoration: none;
 	}
 
 	.news-main {
@@ -500,18 +412,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	}
 
 	@media (max-width: 900px) {
-		.news-topbar-inner {
-			flex-wrap: wrap;
-			row-gap: 0.8rem;
-		}
-
-		.news-nav {
-			order: 3;
-			flex-wrap: wrap;
-			width: 100%;
-			gap: 0.55rem 1rem;
-		}
-
 		.news-main {
 			padding-top: 2.8rem;
 		}
@@ -547,10 +447,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			padding-bottom: 0.5rem;
 		}
 
-		.news-topbar {
-			padding: 1rem;
-		}
-
 		.news-main {
 			padding: 2.2rem 1rem 2.6rem;
 		}
@@ -558,10 +454,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		.news-subline {
 			flex-wrap: wrap;
 			gap: 0.5rem;
-		}
-
-		.news-utility-links {
-			display: none;
 		}
 
 		.news-footer {

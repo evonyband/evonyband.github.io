@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHeader from '../components/HomeHeader.astro';
 
 const albums = [
 	{
@@ -97,32 +98,7 @@ const miniCover =
 
 <BaseLayout title="Music" description="Indie Band releases and singles.">
 	<div class="music-page">
-		<header class="music-topbar">
-			<div class="music-topbar-inner">
-				<a class="music-brand" href="/" aria-label="Noisy Echoes home">
-					<svg class="music-brand-icon" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-						<path
-							d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
-						></path>
-					</svg>
-					<span class="music-brand-text">Noisy Echoes</span>
-				</a>
-				<nav class="music-nav" aria-label="Primary navigation">
-					<a class="is-active" href="/music">Music</a>
-					<a href="#">Shows</a>
-					<a href="#">Store</a>
-					<a href="#">Bio</a>
-				</nav>
-				<div class="music-utility" aria-label="Utility">
-					<button class="icon-button" type="button" aria-label="Cart">
-						<span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
-					</button>
-					<button class="icon-button" type="button" aria-label="Search">
-						<span class="material-symbols-outlined" aria-hidden="true">search</span>
-					</button>
-				</div>
-			</div>
-		</header>
+		<HomeHeader currentPath={Astro.url.pathname} />
 
 		<main class="music-main">
 			<section class="release-section">
@@ -288,92 +264,6 @@ const miniCover =
 		border: 1px solid var(--line);
 		color: var(--ink);
 		font-family: 'Work Sans', 'Noto Sans JP', sans-serif;
-	}
-
-	.music-topbar {
-		position: sticky;
-		top: 0;
-		z-index: 20;
-		background: rgb(249 248 244 / 88%);
-		backdrop-filter: blur(8px);
-		border-bottom: 1px solid rgb(17 33 30 / 12%);
-	}
-
-	.music-topbar-inner {
-		max-width: 1120px;
-		margin: 0 auto;
-		padding: 1rem 1.55rem;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-
-	.music-brand {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.52rem;
-		text-decoration: none;
-	}
-
-	.music-brand-icon {
-		width: 1.22rem;
-		height: 1.22rem;
-		color: var(--primary);
-	}
-
-	.music-brand-text {
-		font-size: 0.76rem;
-		font-weight: 900;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-	}
-
-	.music-nav {
-		display: inline-flex;
-		align-items: center;
-		gap: 1.6rem;
-	}
-
-	.music-nav a {
-		font-size: 0.56rem;
-		font-weight: 800;
-		letter-spacing: 0.09em;
-		text-transform: uppercase;
-		text-decoration: none;
-		color: rgb(17 33 30 / 70%);
-	}
-
-	.music-nav a.is-active {
-		color: rgb(17 33 30 / 100%);
-	}
-
-	.music-utility {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
-	.icon-button {
-		width: 1.95rem;
-		height: 1.95rem;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		border: 0;
-		background: transparent;
-		border-radius: 999px;
-		color: rgb(17 33 30 / 74%);
-		cursor: pointer;
-	}
-
-	.icon-button:hover {
-		background: rgb(23 207 176 / 12%);
-		color: rgb(17 33 30 / 96%);
-	}
-
-	.icon-button .material-symbols-outlined {
-		font-size: 1.16rem;
 	}
 
 	.music-main {
@@ -802,10 +692,6 @@ const miniCover =
 	}
 
 	@media (max-width: 800px) {
-		.music-nav {
-			display: none;
-		}
-
 		.album-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 1rem;
@@ -841,7 +727,6 @@ const miniCover =
 			border-right: 0;
 		}
 
-		.music-topbar-inner,
 		.music-main,
 		.music-footer-inner {
 			padding-left: 0.9rem;

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHeader from '../components/HomeHeader.astro';
 
 const heroImage =
 	'https://lh3.googleusercontent.com/aida-public/AB6AXuDR2wxa9QPshZi7XpYITneijuT31JLJheyRi7NKSIPXEE-QjZxn-TQ1qyh6KOyWN5L4PcAEoynh1X5BQh6KoZbQv6erUnwTnBHWzmfAwY_snjEnUpyPB260mEhEqHrhHtdXcL6QS4cwEDDJ-YoluUFJ99EzNSuhgZe-ffnZUFas7r2lrMRE-He7a0Frl5eidPTNFVIseQVpjNMF-Vpw-Al7sMwZmyGADyp_wY0hK5rzviDcMb6EY0BJtVOWKGGFzl7mhNuCDi8UyCc';
@@ -14,20 +15,7 @@ const rituals = [
 
 <BaseLayout title="Home" description="Home page">
 	<div class="home-page">
-		<header class="home-header structured-border">
-			<div class="logo-cell">
-				<div class="logo-icon" aria-hidden="true">EV</div>
-			</div>
-			<nav class="home-nav" aria-label="Primary">
-				<a class="active" href="/">HOME</a>
-				<a href="/news">NEWS</a>
-				<a href="/music">MUSIC</a>
-				<a href="/about">ABOUT</a>
-			</nav>
-			<div class="cta-cell">
-				<a class="listen-button" href="/music">LISTEN NOW</a>
-			</div>
-		</header>
+		<HomeHeader currentPath={Astro.url.pathname} />
 
 		<section class="hero-section">
 			<div class="hero-frame structured-border">
@@ -142,27 +130,6 @@ const rituals = [
 		background: #f3f3f1;
 	}
 
-	.home-header {
-		display: grid;
-		grid-template-columns: 1.2fr 2.4fr 1.2fr;
-	}
-
-	.logo-cell,
-	.cta-cell {
-		min-height: 3.3rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-right: 1px solid #ababaa;
-	}
-
-	.cta-cell {
-		border-right: 0;
-		border-left: 1px solid #ababaa;
-		padding: 0.3rem;
-	}
-
-	.logo-icon,
 	.footer-icon {
 		width: 1.6rem;
 		height: 1.6rem;
@@ -172,39 +139,6 @@ const rituals = [
 		font-size: 0.8rem;
 		background: #303137;
 		color: #f4f4f1;
-	}
-
-	.home-nav {
-		display: flex;
-		align-items: center;
-		gap: 1.4rem;
-		padding: 0.6rem 0.9rem;
-	}
-
-	.home-nav a {
-		text-decoration: none;
-		font-size: 0.58rem;
-		font-weight: 900;
-		letter-spacing: 0.04em;
-		color: #222329;
-	}
-
-	.home-nav a.active {
-		color: #0f0f10;
-	}
-
-	.listen-button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 100%;
-		height: 100%;
-		text-decoration: none;
-		font-size: 0.62rem;
-		font-weight: 900;
-		letter-spacing: 0.06em;
-		color: #12231f;
-		background: #1bcdb1;
 	}
 
 	.hero-section {
@@ -472,20 +406,6 @@ const rituals = [
 	}
 
 	@media (max-width: 900px) {
-		.home-header {
-			grid-template-columns: 1fr;
-		}
-
-		.logo-cell {
-			border-right: 0;
-			border-bottom: 1px solid #ababaa;
-		}
-
-		.cta-cell {
-			border-left: 0;
-			border-top: 1px solid #ababaa;
-		}
-
 		.home-main {
 			grid-template-columns: 1fr;
 		}
@@ -494,11 +414,6 @@ const rituals = [
 	@media (max-width: 640px) {
 		.home-page {
 			padding: 0.65rem;
-		}
-
-		.home-nav {
-			flex-wrap: wrap;
-			row-gap: 0.5rem;
 		}
 
 		.release-body {
