@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# evony official site
 
-```sh
-npm create astro@latest -- --template minimal
-```
+## News update flow (single file)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Update `src/data/news.ts` only.
 
-## 🚀 Project Structure
+1. Add a new item to `newsItems`.
+2. Set:
+   - `id`: unique slug style ID (example: `2026-02-10-site-renewal`)
+   - `title`
+   - `date`: `YYYY-MM-DD`
+   - `summary`
+   - `category`: `Announcement`, `Studio`, `Message`, or any custom label
+   - `published`: `true` to show, `false` to hide
+3. Save and run `npm run build` to verify.
 
-Inside of your Astro project, you'll see the following folders and files:
+Both `/news` and home `LATEST NEWS` use this file.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Music update flow (single file)
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Update `src/data/releases.ts` only.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. Add a new item to `releaseItems`.
+2. Set:
+   - `id`: unique slug style ID (example: `2026-01-31-harbor-lines`)
+   - `title`
+   - `releaseDate`: `YYYY-MM-DD`
+   - `format`: `single`, `ep`, `album`, `video`
+   - `summary`
+   - `cover`: path under `public/` (example: `/images/covers/harbor-lines.svg`)
+   - `catalog`: optional
+   - `streamingUrl`: optional
+   - `youtubeUrl`: optional
+   - `published`: `true` to show, `false` to hide
+3. Save and run `npm run build` to verify.
 
-Any static assets, like images, can be placed in the `public/` directory.
+`/music`, home `LATEST RELEASE`, and `about` page latest listen button use this file.
 
-## 🧞 Commands
+## Commands
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command           | Action                               |
+| :---------------- | :----------------------------------- |
+| `npm install`     | Install dependencies                 |
+| `npm run dev`     | Start local server (`localhost:4321`) |
+| `npm run build`   | Build production output to `dist/`   |
+| `npm run preview` | Preview production build             |

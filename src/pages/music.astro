@@ -1,13 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import UnifiedFooter from '../components/UnifiedFooter.astro';
 import { ctaLinks, siteProfile } from '../data/site';
+import { releaseEntries as releases } from '../data/releases';
 
-const releases = (await getCollection('releases')).sort(
-	(a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime(),
-);
 const singles = releases.filter((release) => release.data.format === 'single').slice(0, 6);
 const latestRelease = releases[0];
 
@@ -35,7 +32,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 			<section class="release-section">
 				<h1>Releases</h1>
 				<p class="section-lead">
-					evony のリリース一覧です。新作追加時は content の更新だけで自動反映されます。
+					evony のリリース一覧です。新作追加時は src/data/releases.ts の更新だけで反映されます。
 				</p>
 
 				<div class="release-tabs" role="tablist" aria-label="Release categories">

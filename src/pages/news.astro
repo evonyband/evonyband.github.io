@@ -1,12 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import UnifiedFooter from '../components/UnifiedFooter.astro';
+import { newsItems } from '../data/news';
 
-const newsEntries = (await getCollection('news', ({ data }) => data.published)).sort(
-	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const toDate = (value: string) => {
+	const date = new Date(value);
+	return Number.isNaN(date.getTime()) ? new Date(0) : date;
+};
+
+const newsEntries = newsItems
+	.filter((item) => item.published !== false)
+	.map((item) => ({
+		id: item.id,
+		data: {
+			title: item.title,
+			date: toDate(item.date),
+			summary: item.summary,
+			category: item.category,
+			published: item.published ?? true,
+		},
+	}))
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 const formatDate = (date: Date) =>
 	date.toLocaleDateString('en-US', {
