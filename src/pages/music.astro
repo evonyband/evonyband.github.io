@@ -91,59 +91,6 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		</main>
 
 		<UnifiedFooter />
-
-		<div class="music-player">
-			<div class="music-player-inner">
-				<div class="player-track">
-					<div class="player-thumb">
-						<img
-							src={latestRelease?.data.cover ?? '/images/covers/harbor-lines.svg'}
-							alt="Mini cover art"
-							loading="lazy"
-						/>
-					</div>
-					<div class="player-track-meta">
-						<p>{latestRelease?.data.title ?? 'Latest release'}</p>
-						<span>{siteProfile.name}</span>
-					</div>
-				</div>
-
-				<div class="player-controls">
-					<div class="player-buttons">
-						<a href="#latest-singles" aria-label="Previous">
-							<span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
-						</a>
-						<a
-							class="play-button"
-							href={latestRelease?.data.streamingUrl ?? '/music'}
-							target={latestRelease?.data.streamingUrl ? '_blank' : undefined}
-							rel={latestRelease?.data.streamingUrl ? 'noreferrer' : undefined}
-							aria-label="Play"
-						>
-							<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
-						</a>
-						<a href="/news" aria-label="Next">
-							<span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
-						</a>
-					</div>
-					<div class="track-progress" aria-hidden="true">
-						<span></span>
-					</div>
-				</div>
-
-				<div class="player-extra">
-					<a href="/music#latest-singles" aria-label="Volume">
-						<span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
-					</a>
-					<a href={ctaLinks.discography} aria-label="Playlist">
-						<span class="material-symbols-outlined" aria-hidden="true">list</span>
-					</a>
-					<div class="volume-progress" aria-hidden="true">
-						<span></span>
-					</div>
-				</div>
-			</div>
-		</div>
 	</div>
 </BaseLayout>
 
@@ -349,20 +296,6 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		align-items: center;
 		gap: 0.65rem;
 		min-width: 0;
-	}
-
-	.player-thumb {
-		width: 2rem;
-		height: 2rem;
-		background: rgb(23 207 176 / 18%);
-		overflow: hidden;
-		flex-shrink: 0;
-	}
-
-	.player-thumb img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
 	}
 
 	.player-track-meta {
