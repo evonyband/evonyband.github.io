@@ -1,4 +1,6 @@
 ---
+import evonyLogo from '../data/home/evony_logo_transparent_trimmed.png';
+
 interface Props {
 	currentPath?: string;
 }
@@ -24,7 +26,14 @@ const isActive = (href: string) => {
 <header class="home-header structured-border">
 	<div class="logo-cell">
 		<a class="logo-link" href="/" aria-label="evony Home">
-			<div class="logo-icon" aria-hidden="true">EV</div>
+			<img
+				class="logo-wordmark"
+				src={evonyLogo.src}
+				width={evonyLogo.width}
+				height={evonyLogo.height}
+				alt="evony"
+				loading="lazy"
+			/>
 		</a>
 	</div>
 	<nav class="home-nav" aria-label="Primary">
@@ -54,7 +63,7 @@ const isActive = (href: string) => {
 
 	.logo-cell,
 	.cta-cell {
-		min-height: 3.3rem;
+		min-height: 2.75rem;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -62,7 +71,11 @@ const isActive = (href: string) => {
 	}
 
 	.logo-link {
+		width: 100%;
 		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.2rem 0.7rem;
 	}
 
 	.cta-cell {
@@ -71,22 +84,17 @@ const isActive = (href: string) => {
 		padding: 0.3rem;
 	}
 
-	.logo-icon {
-		width: 1.6rem;
-		height: 1.6rem;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 0.8rem;
-		background: #303137;
-		color: #f4f4f1;
+	.logo-wordmark {
+		display: block;
+		width: min(145px, 100%);
+		height: auto;
 	}
 
 	.home-nav {
 		display: flex;
 		align-items: center;
 		gap: 1.4rem;
-		padding: 0.6rem 0.9rem;
+		padding: 0.35rem 0.9rem;
 	}
 
 	.home-nav a {
