@@ -1,5 +1,5 @@
 ---
-import { socialLinks } from '../data/site';
+import { footerLinks } from '../data/site';
 
 const iconMap = {
 	x: {
@@ -24,27 +24,21 @@ const iconMap = {
 	},
 } as const;
 
-const links = [
-	{ href: socialLinks.x, label: 'X', icon: 'x', external: true },
-	{ href: socialLinks.instagram, label: 'Instagram', icon: 'instagram', external: true },
-	{ href: socialLinks.youtube, label: 'YouTube', icon: 'youtube', external: true },
-	{ href: '/music', label: 'Apple Music', icon: 'apple', external: false },
-	{ href: '/music', label: 'Streaming', icon: 'spotify', external: false },
-] as const;
+const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 ---
 
 <footer class="unified-footer">
 	<div class="unified-footer-inner">
 		<ul class="unified-footer-icons">
 			{
-				links.map((item) => (
+				footerLinks.map((item) => (
 					<li>
 						<a
 							class="icon-link"
 							href={item.href}
 							aria-label={item.label}
-							target={item.external ? '_blank' : undefined}
-							rel={item.external ? 'noreferrer' : undefined}
+							target={isExternal(item.href) ? '_blank' : undefined}
+							rel={isExternal(item.href) ? 'noreferrer' : undefined}
 						>
 							<svg viewBox={iconMap[item.icon].viewBox} aria-hidden="true">
 								<path d={iconMap[item.icon].path}></path>

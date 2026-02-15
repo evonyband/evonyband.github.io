@@ -4,7 +4,7 @@ import HomeHeader from '../components/HomeHeader.astro';
 import UnifiedFooter from '../components/UnifiedFooter.astro';
 import artistImage from '../data/home/artist.jpg';
 import latestReleaseCover from '../data/home/evony_Hazed_RGB_FIX.jpg';
-import { siteProfile } from '../data/site';
+import { homeLinks, siteProfile } from '../data/site';
 import { newsItems } from '../data/news';
 import { releaseEntries as releases } from '../data/releases';
 
@@ -37,9 +37,7 @@ const formatLabelMap = {
 } as const;
 
 const releaseLinks = [
-	latestRelease?.data.streamingUrl && { href: latestRelease.data.streamingUrl, label: 'STREAMING' },
-	latestRelease?.data.youtubeUrl && { href: latestRelease.data.youtubeUrl, label: 'YOUTUBE' },
-	{ href: '/music', label: 'MUSIC PAGE' },
+	{ href: homeLinks.release.musicPage, label: 'MUSIC PAGE' },
 ].filter((item): item is { href: string; label: string } => Boolean(item));
 
 const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
@@ -104,7 +102,7 @@ const formatNewsDate = (date: Date) =>
 						{
 							latestNews.map((item) => (
 								<li>
-									<a href={`/news#news-${item.id}`}>
+									<a href={`${homeLinks.news.itemAnchorPrefix}${item.id}`}>
 										<p>{formatNewsDate(item.data.date)}</p>
 										<p>{item.data.title}</p>
 									</a>
@@ -113,7 +111,7 @@ const formatNewsDate = (date: Date) =>
 						}
 					</ul>
 					<div class="ritual-foot">
-						<a href="/news">VIEW ALL NEWS</a>
+						<a href={homeLinks.news.list}>VIEW ALL NEWS</a>
 					</div>
 				</section>
 			</div>

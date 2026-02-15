@@ -6,9 +6,11 @@ export const siteProfile = {
 };
 
 export const socialLinks = {
-	youtube: 'https://www.youtube.com/results?search_query=evony+official',
-	instagram: 'https://www.instagram.com/explore/tags/evony/',
-	x: 'https://x.com/search?q=evony',
+	youtube: 'https://www.youtube.com/@highjumpmaster8161',
+	instagram: 'https://www.instagram.com/evony_band/',
+	x: 'https://x.com/evony_band',
+	apple: 'https://music.apple.com/jp/artist/evony/1750473805',
+	spotify: 'https://open.spotify.com/intl-ja/artist/7BxH1Lh2MVjIrMFwSNaRbF'
 };
 
 export const utilityLinks = {
@@ -23,3 +25,21 @@ export const ctaLinks = {
 	tour: '/news',
 	discography: '/music',
 };
+
+export const homeLinks = {
+	release: {
+		musicPage: '/music',
+	},
+	news: {
+		list: '/news',
+		itemAnchorPrefix: '/news#news-',
+	},
+} as const;
+
+export const footerLinks = [
+	{ href: socialLinks.x, label: 'X', icon: 'x' },
+	{ href: socialLinks.instagram, label: 'Instagram', icon: 'instagram' },
+	{ href: socialLinks.youtube, label: 'YouTube', icon: 'youtube' },
+	{ href: socialLinks.apple, label: 'Apple Music', icon: 'apple' },
+	{ href: socialLinks.spotify, label: 'Streaming', icon: 'spotify' },
+] as const;
