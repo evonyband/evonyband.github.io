@@ -2,8 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import UnifiedFooter from '../components/UnifiedFooter.astro';
-
-const heroImage = '/images/artist/evony-artist.svg';
+import heroImage from '../data/about/evony_アーテスト写真.jpg';
 
 const members = [
 	{
@@ -36,7 +35,7 @@ const members = [
 
 			<section class="biography-panel" id="site-policy">
 				<div class="biography-photo">
-					<img src={heroImage} alt="evony members" loading="lazy" />
+					<img src={heroImage.src} alt="evony members" loading="lazy" />
 				</div>
 
 				<div class="biography-members" id="press-kit">
