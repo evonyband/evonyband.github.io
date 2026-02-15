@@ -34,12 +34,6 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 					evony のリリース一覧。各作品の STREAMING から作品を視聴できます。
 				</p>
 
-				<div class="release-tabs" role="tablist" aria-label="Release categories">
-					<button class="is-active" type="button">All Releases</button>
-					<button type="button">Singles</button>
-					<button type="button">Videos</button>
-				</div>
-
 				<div class="album-grid">
 					{
 						releases.map((release) => (
@@ -198,37 +192,11 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 	}
 
 	.section-lead {
-		margin: 0 0 1.55rem;
+		margin: 0 0 1.9rem;
 		max-width: 28rem;
 		font-size: 0.85rem;
 		line-height: 1.5;
 		color: rgb(17 33 30 / 56%);
-	}
-
-	.release-tabs {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		border-bottom: 1px solid rgb(17 33 30 / 12%);
-		margin-bottom: 1.2rem;
-	}
-
-	.release-tabs button {
-		padding: 0 0 0.72rem;
-		border: 0;
-		border-bottom: 2px solid transparent;
-		background: transparent;
-		font-size: 0.58rem;
-		font-weight: 800;
-		letter-spacing: 0.11em;
-		text-transform: uppercase;
-		color: rgb(17 33 30 / 38%);
-		cursor: pointer;
-	}
-
-	.release-tabs button.is-active {
-		color: rgb(17 33 30 / 100%);
-		border-color: var(--primary);
 	}
 
 	.album-grid {
