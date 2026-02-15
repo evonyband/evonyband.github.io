@@ -1,5 +1,5 @@
 import hazedCover from './music/evony_Hazed_RGB_FIX.jpg';
-import jigowattCover from './music/Jigowatt_ジャケ写.jpeg';
+import jigowattCover from './music/jigowatt-cover.jpeg';
 
 export type ReleaseFormat = 'single' | 'ep' | 'album' | 'video';
 
