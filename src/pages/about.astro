@@ -1,405 +1,194 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import UnifiedFooter from '../components/UnifiedFooter.astro';
-import { ctaLinks, siteProfile } from '../data/site';
-import { releaseEntries as releases } from '../data/releases';
 
 const heroImage = '/images/artist/evony-artist.svg';
 
-const listenUrl = releases[0]?.data.streamingUrl ?? '/music';
+const members = [
+	{
+		role: 'Vocal and Guitar',
+		jp: 'フカザワ ナオキ',
+	},
+	{
+		role: 'Guitar',
+		jp: 'コンヤ ヨウスケ',
+	},
+	{
+		role: 'Bass',
+		jp: 'イシイ ダイキ',
+	},
+	{
+		role: 'Drums',
+		jp: 'エンドウ ユウヤ',
+	},
+] as const;
 ---
 
-<html lang="ja">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="evony のプロフィールとサウンドコンセプト" />
-		<title>About | evony</title>
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@500&family=Work+Sans:wght@300;400;500;700;900&display=swap"
-			rel="stylesheet"
-		/>
-		<style>
-			:root {
-				--primary: #17cfb0;
-				--page: #f5f5f0;
-				--text: #0f1c1a;
-				--muted: #5d6765;
-				--line: #d4ddd9;
-			}
-
-			*,
-			*::before,
-			*::after {
-				box-sizing: border-box;
-			}
-
-			body {
-				margin: 0;
-				background: var(--page);
-				color: var(--text);
-				font-family: 'Work Sans', sans-serif;
-			}
-
-			a {
-				color: inherit;
-				text-decoration: none;
-			}
-
-			.page-main {
-				width: min(1220px, 94vw);
-				margin: 0 auto;
-			}
-
-			.hero {
-				display: grid;
-				grid-template-columns: 1fr 1fr;
-				min-height: calc(100vh - 78px);
-			}
-
-			.hero-copy {
-				padding: clamp(2.7rem, 6vw, 5rem) clamp(1rem, 3vw, 2.2rem) clamp(4rem, 6vw, 5.4rem) 0;
-			}
-
-			.hero-kicker {
-				display: block;
-				margin-bottom: 1.2rem;
-				font-size: 0.62rem;
-				font-weight: 800;
-				letter-spacing: 0.33em;
-				color: var(--primary);
-				text-transform: uppercase;
-			}
-
-			.hero-title {
-				margin: 0 0 1.4rem;
-				font-size: clamp(2.9rem, 7.8vw, 5.7rem);
-				font-weight: 900;
-				letter-spacing: -0.05em;
-				line-height: 0.9;
-				text-transform: uppercase;
-			}
-
-			.hero-text {
-				max-width: 32rem;
-				color: var(--muted);
-				font-size: 1.03rem;
-				line-height: 1.65;
-			}
-
-			.hero-text p {
-				margin: 0 0 1rem;
-			}
-
-			.hero-actions {
-				margin-top: 2.1rem;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.75rem;
-			}
-
-			.listen-button {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.6rem;
-				padding: 0.95rem 1.5rem;
-				border: 0;
-				background: var(--primary);
-				color: #00110e;
-				font-size: 0.67rem;
-				font-weight: 800;
-				letter-spacing: 0.2em;
-				text-transform: uppercase;
-				cursor: pointer;
-			}
-
-			.button-dot {
-				width: 0.28rem;
-				height: 0.28rem;
-				border-radius: 999px;
-				background: #00110e;
-			}
-
-			.story-button {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				padding: 0.95rem 1.45rem;
-				border: 1px solid color-mix(in srgb, #000 11%, transparent 89%);
-				background: #fff;
-				color: #253130;
-				font-size: 0.67rem;
-				font-weight: 800;
-				letter-spacing: 0.2em;
-				text-transform: uppercase;
-				cursor: pointer;
-			}
-
-			.hero-media {
-				position: relative;
-				min-height: 34rem;
-				overflow: hidden;
-			}
-
-			.hero-media img {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				filter: grayscale(1);
-			}
-
-			.vibe-card {
-				position: absolute;
-				left: -1.15rem;
-				bottom: 2.5rem;
-				width: min(13.6rem, 90%);
-				padding: 1rem 1.1rem;
-				background: var(--primary);
-				color: #0d1a19;
-				box-shadow: 0 12px 28px color-mix(in srgb, #000 25%, transparent 75%);
-			}
-
-			.vibe-label {
-				margin: 0 0 0.42rem;
-				font-size: 0.52rem;
-				font-weight: 900;
-				letter-spacing: 0.25em;
-				text-transform: uppercase;
-				color: color-mix(in srgb, #0d1a19 65%, transparent 35%);
-			}
-
-			.vibe-text {
-				margin: 0;
-				font-size: 1.55rem;
-				font-weight: 700;
-				line-height: 1.08;
-			}
-
-			.sound-section {
-				background: #f8f8f6;
-				padding: clamp(3rem, 8vw, 4.8rem) 0 clamp(3.3rem, 8vw, 4.8rem);
-			}
-
-			.sound-head {
-				display: flex;
-				align-items: baseline;
-				justify-content: space-between;
-				gap: 1rem;
-				padding-bottom: 0.65rem;
-				border-bottom: 1px solid color-mix(in srgb, var(--primary) 28%, transparent 72%);
-			}
-
-			.sound-head h2 {
-				margin: 0;
-				font-size: clamp(2rem, 4vw, 3rem);
-				font-weight: 900;
-				text-transform: uppercase;
-				letter-spacing: -0.03em;
-			}
-
-			.sound-head span {
-				font-size: 0.7rem;
-				font-weight: 500;
-				color: #9aa3a1;
-			}
-
-			.sound-grid {
-				margin-top: 2.2rem;
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 2rem;
-			}
-
-			.sound-card {
-				padding-right: 0.4rem;
-			}
-
-			.sound-icon {
-				width: 1.55rem;
-				height: 1.55rem;
-				display: grid;
-				place-items: center;
-				background: color-mix(in srgb, var(--primary) 24%, transparent 76%);
-				color: var(--primary);
-				margin-bottom: 1rem;
-			}
-
-			.material-symbols-outlined {
-				font-size: 0.95rem;
-			}
-
-			.sound-card h3 {
-				margin: 0 0 0.6rem;
-				font-size: 1.72rem;
-				font-weight: 700;
-				letter-spacing: -0.03em;
-			}
-
-			.sound-card p {
-				margin: 0;
-				font-size: 1rem;
-				line-height: 1.58;
-				color: var(--muted);
-			}
-
-			.policy-note {
-				margin-top: 2.4rem;
-				padding-top: 1.2rem;
-				border-top: 1px solid color-mix(in srgb, var(--primary) 20%, transparent 80%);
-			}
-
-			.policy-note h3 {
-				margin: 0 0 0.6rem;
-				font-size: 1.18rem;
-			}
-
-			.policy-note p {
-				margin: 0 0 0.9rem;
-				color: var(--muted);
-			}
-
-			.policy-note a {
-				font-size: 0.78rem;
-				font-weight: 700;
-				letter-spacing: 0.06em;
-				text-transform: uppercase;
-				text-decoration: underline;
-				text-underline-offset: 0.16em;
-				color: #0f1c1a;
-			}
-
-			@media (max-width: 980px) {
-				.hero {
-					grid-template-columns: 1fr;
-				}
-
-				.hero-copy {
-					padding: 2.2rem 0 2.4rem;
-				}
-
-				.hero-media {
-					order: -1;
-					min-height: 26rem;
-				}
-
-				.vibe-card {
-					left: 1rem;
-					bottom: 1rem;
-				}
-
-				.sound-grid {
-					grid-template-columns: 1fr;
-				}
-			}
-
-			@media (max-width: 720px) {
-				.hero-title {
-					font-size: clamp(2.4rem, 14vw, 3.9rem);
-				}
-
-				.hero-text {
-					font-size: 0.96rem;
-				}
-
-				.sound-head {
-					flex-direction: column;
-					align-items: flex-start;
-				}
-
-				.sound-card h3 {
-					font-size: 1.32rem;
-				}
-
-				.sound-card p {
-					font-size: 0.92rem;
-				}
-			}
-		</style>
-	</head>
-	<body>
+<BaseLayout title="About" description="evony biography and member profile.">
+	<div class="about-page">
 		<HomeHeader currentPath={Astro.url.pathname} />
 
-		<main class="page-main">
-			<section class="hero">
-				<div class="hero-copy">
-					<span class="hero-kicker">{`Established ${siteProfile.established}`}</span>
-					<h1 class="hero-title">{siteProfile.name}</h1>
-					<div class="hero-text">
-						<p>
-							evony は、アナログな温度感とデジタルな質感を同居させるサウンドプロジェクトです。
-						</p>
-						<p>
-							静かな余白と推進力のあるビートを軸に、リリースごとに異なる情景を描いています。
-							最新情報は News、音源は Music で随時更新しています。
-						</p>
-					</div>
-					<div class="hero-actions">
-						<a class="listen-button" href={listenUrl} target="_blank" rel="noreferrer">
-							Listen Now
-							<span class="button-dot" aria-hidden="true"></span>
-						</a>
-						<a class="story-button" href={ctaLinks.story}>Our Story</a>
-					</div>
+		<main class="about-main">
+			<section class="biography-heading">
+				<h1>BIOGRAPHY</h1>
+			</section>
+
+			<section class="biography-panel" id="site-policy">
+				<div class="biography-photo">
+					<img src={heroImage} alt="evony members" loading="lazy" />
 				</div>
-				<div class="hero-media">
-					<img src={heroImage} alt="The band playing in a rehearsal studio" loading="lazy" />
-					<div class="vibe-card">
-						<p class="vibe-label">Current Vibe</p>
-						<p class="vibe-text">Analog warmth in a digital world.</p>
-					</div>
+
+				<div class="biography-members" id="press-kit">
+					<ul>
+						{
+							members.map((member) => (
+								<li>
+									<p class="member-line">
+										<span class="member-role">{member.role} :</span>
+										<span class="member-jp">{member.jp}</span>
+									</p>
+								</li>
+							))
+						}
+					</ul>
 				</div>
 			</section>
 		</main>
 
-		<section id="site-policy" class="sound-section">
-			<div class="page-main">
-				<div class="sound-head">
-					<h2>The Sound</h2>
-					<span>Genre-defying indie electronica</span>
-				</div>
-				<div class="sound-grid">
-					<article class="sound-card">
-						<div class="sound-icon">
-							<span class="material-symbols-outlined" aria-hidden="true">piano</span>
-						</div>
-						<h3>Textured Keys</h3>
-						<p>
-							Layered synthesizers and vintage upright pianos create a lush bed of harmony that
-							defines our signature atmosphere.
-						</p>
-					</article>
-					<article class="sound-card">
-						<div class="sound-icon">
-							<span class="material-symbols-outlined" aria-hidden="true">graphic_eq</span>
-						</div>
-						<h3>Raw Percussion</h3>
-						<p>
-							We record drums in large halls to capture natural reverb, blending acoustic hits with
-							glitchy digital artifacts.
-						</p>
-					</article>
-					<article class="sound-card">
-						<div class="sound-icon">
-							<span class="material-symbols-outlined" aria-hidden="true">mic</span>
-						</div>
-						<h3>Ethereal Vocals</h3>
-						<p>
-							Honest storytelling delivered through airy, intimate vocal performances that place the
-							listener right in the center of the room.
-						</p>
-					</article>
-				</div>
-				<div id="press-kit" class="policy-note">
-					<h3>Press Kit</h3>
-					<p>ロゴ・アーティストビジュアル・カバー画像はこのサイト内の公式素材を利用してください。</p>
-					<a href="/images/logo/evony-logo.svg" target="_blank" rel="noreferrer">Download Logo (SVG)</a>
-				</div>
-				</div>
-			</section>
-			<UnifiedFooter />
-		</body>
-	</html>
+		<UnifiedFooter />
+	</div>
+</BaseLayout>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&display=swap');
+
+	:global(body) {
+		background: #efefeb;
+	}
+
+	:global(.site-main.container) {
+		width: min(1260px, 95vw);
+		padding: 1.25rem 0 1.8rem;
+	}
+
+	:global(.site-header),
+	:global(.site-footer) {
+		display: none;
+	}
+
+	.about-page {
+		--surface: #f9f8f4;
+		--surface-muted: #f3f3f1;
+		--ink: #11211e;
+		--line: #d0d0cb;
+		--muted-ink: rgb(17 33 30 / 58%);
+		background: var(--surface);
+		border: 1px solid var(--line);
+		color: var(--ink);
+		font-family: 'Work Sans', 'Noto Sans JP', sans-serif;
+	}
+
+	.about-main {
+		border-top: 1px solid var(--line);
+	}
+
+	.biography-heading {
+		padding: clamp(1.2rem, 2.5vw, 1.95rem) clamp(1.35rem, 3.2vw, 3.1rem);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.biography-heading h1 {
+		margin: 0;
+		font-size: clamp(2.2rem, 5.1vw, 3.7rem);
+		letter-spacing: 0.04em;
+		font-weight: 900;
+		color: var(--ink);
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+
+	.biography-panel {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		min-height: clamp(460px, 57vw, 690px);
+	}
+
+	.biography-photo {
+		padding: clamp(1.25rem, 3.4vw, 3.2rem);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--surface-muted);
+	}
+
+	.biography-photo img {
+		width: 100%;
+		max-width: 780px;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border: 1px solid rgb(17 33 30 / 18%);
+		background: #0f1824;
+	}
+
+	.biography-members {
+		border-left: 1px solid var(--line);
+		padding: clamp(1.8rem, 4.2vw, 4.2rem) clamp(1.25rem, 3vw, 2.7rem);
+		display: flex;
+		align-items: flex-start;
+		background: var(--surface);
+	}
+
+	.biography-members ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.member-line {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.44rem;
+		align-items: baseline;
+		font-size: clamp(1rem, 2vw, 2.3rem);
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+
+	.member-role {
+		color: var(--muted-ink);
+	}
+
+	.member-jp {
+		color: var(--ink);
+	}
+
+	@media (max-width: 960px) {
+		.biography-panel {
+			grid-template-columns: 1fr;
+		}
+
+		.biography-members {
+			border-left: 0;
+			border-top: 1px solid var(--line);
+		}
+
+		.member-line {
+			font-size: clamp(1.05rem, 4.2vw, 1.68rem);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.biography-members ul {
+			gap: 0.7rem;
+		}
+
+		.member-line {
+			gap: 0.35rem;
+		}
+	}
+</style>
