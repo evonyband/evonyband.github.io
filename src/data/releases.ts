@@ -1,3 +1,6 @@
+import hazedCover from './music/evony_Hazed_RGB_FIX.jpg';
+import jigowattCover from './music/Jigowatt_ジャケ写.jpeg';
+
 export type ReleaseFormat = 'single' | 'ep' | 'album' | 'video';
 
 export type ReleaseItem = {
@@ -38,7 +41,7 @@ export const releaseItems: ReleaseItem[] = [
 		format: 'single',
 		summary:
 			'メンバー加入後初となる1st EP。furtther paltonixからのリリース。',
-		cover: '/images/covers/harbor-lines.svg',
+		cover: hazedCover.src,
 		catalog: 'EVNY-0002',
 		streamingUrl: 'https://www.youtube.com/results?search_query=evony+Hazed',
 		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+Hazed',
@@ -51,7 +54,7 @@ export const releaseItems: ReleaseItem[] = [
 		format: 'single',
 		summary:
 			'バンド改名後初のリリース作品。1st demoの未来をテーマとした作品となっています。',
-		cover: '/images/covers/first-light.svg',
+		cover: jigowattCover.src,
 		catalog: 'EVNY-0001',
 		streamingUrl: 'https://friendship.lnk.to/Jigowatt',
 		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+Jigowatt',

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import UnifiedFooter from '../components/UnifiedFooter.astro';
 import artistImage from '../data/home/artist.jpg';
+import latestReleaseCover from '../data/home/evony_Hazed_RGB_FIX.jpg';
 import { siteProfile } from '../data/site';
 import { newsItems } from '../data/news';
 import { releaseEntries as releases } from '../data/releases';
@@ -69,7 +70,7 @@ const formatNewsDate = (date: Date) =>
 				<div class="release-body">
 					<div class="cover-box structured-border">
 						<img
-							src={latestRelease?.data.cover ?? '/images/covers/harbor-lines.svg'}
+							src={latestReleaseCover.src}
 							alt={`${latestRelease?.data.title ?? 'Latest release'} cover`}
 							loading="lazy"
 						/>
@@ -244,7 +245,6 @@ const formatNewsDate = (date: Date) =>
 		width: min(9rem, 100%);
 		aspect-ratio: 1 / 1;
 		object-fit: cover;
-		filter: grayscale(1);
 	}
 
 	.release-copy h3 {
