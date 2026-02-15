@@ -24,7 +24,7 @@ export const newsItems: NewsItem[] = [
 		title: '1st EP「Hazed」をリリース',
 		date: '2026-02-18',
 		summary:
-			'frther platonixから1st EP をリリースしました。¥nリンクから各サブスク視聴可能です！',
+			'frther platonixから1st EP をリリースしました。リンクから各サブスク視聴可能です！',
 		category: 'Studio',
 		published: true,
 	}

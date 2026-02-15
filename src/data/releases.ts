@@ -32,27 +32,29 @@ export type ReleaseEntry = {
 // releaseDate format: YYYY-MM-DD
 export const releaseItems: ReleaseItem[] = [
 	{
-		id: '2026-01-31-harbor-lines',
-		title: 'Harbor Lines',
-		releaseDate: '2026-01-31',
+		id: '2026-02-18-first-EP',
+		title: 'Hazed',
+		releaseDate: '2026-02-18',
 		format: 'single',
 		summary:
-			'夜の港町を描いた最新シングル。柔らかなシンセとギターで、静かな推進力を持った一曲。',
+			'メンバー加入後初となる1st EP。furtther paltonixからのリリース。',
 		cover: '/images/covers/harbor-lines.svg',
 		catalog: 'EVNY-0002',
-		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+Harbor+Lines',
+		streamingUrl: 'https://www.youtube.com/results?search_query=evony+Hazed',
+		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+Hazed',
 		published: true,
 	},
 	{
-		id: '2025-11-14-first-light',
-		title: 'First Light',
-		releaseDate: '2025-11-14',
+		id: '2024-06-20-first-single',
+		title: 'Jigowatt',
+		releaseDate: '2024-06-20',
 		format: 'single',
 		summary:
-			'evony 初期フェーズを象徴するシングル。繊細なピアノとビートが交差する代表曲。',
+			'バンド改名後初のリリース作品。1st demoの未来をテーマとした作品となっています。',
 		cover: '/images/covers/first-light.svg',
 		catalog: 'EVNY-0001',
-		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+First+Light',
+		streamingUrl: 'https://friendship.lnk.to/Jigowatt',
+		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+Jigowatt',
 		published: true,
 	},
 ];

@@ -16,10 +16,9 @@ const releaseTypeLabel = {
 } as const;
 
 const getReleaseLinks = (entry: (typeof releases)[number]) =>
-	[
-		entry.data.streamingUrl && { label: 'Streaming', href: entry.data.streamingUrl },
-		entry.data.youtubeUrl && { label: 'YouTube', href: entry.data.youtubeUrl },
-	].filter((link): link is { label: string; href: string } => Boolean(link));
+	[entry.data.streamingUrl && { label: 'Streaming', href: entry.data.streamingUrl }].filter(
+		(link): link is { label: string; href: string } => Boolean(link)
+	);
 
 const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 ---
@@ -32,7 +31,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 			<section class="release-section">
 				<h1>Releases</h1>
 				<p class="section-lead">
-					evony のリリース一覧です。新作追加時は src/data/releases.ts の更新だけで反映されます。
+					evony のリリース一覧。各作品の STREAMING から作品を視聴できます。
 				</p>
 
 				<div class="release-tabs" role="tablist" aria-label="Release categories">
@@ -261,7 +260,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		line-height: 1.02;
 		font-weight: 900;
 		letter-spacing: -0.03em;
-		text-transform: uppercase;
+		text-transform: none;
 	}
 
 	.album-meta {
@@ -269,7 +268,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		font-size: 0.47rem;
 		font-weight: 800;
 		letter-spacing: 0.13em;
-		text-transform: uppercase;
+		text-transform: none;
 		color: rgb(17 33 30 / 60%);
 	}
 
@@ -344,7 +343,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		font-size: 0.52rem;
 		font-weight: 900;
 		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		text-transform: none;
 	}
 
 	.single-card p {
@@ -414,7 +413,7 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		font-size: 0.58rem;
 		font-weight: 900;
 		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		text-transform: none;
 	}
 
 	.player-track-meta span {
