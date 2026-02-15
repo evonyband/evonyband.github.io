@@ -29,21 +29,6 @@ const formatDate = (date: Date) =>
 		day: '2-digit',
 		year: 'numeric',
 	});
-
-const categoryActions = {
-	Announcement: { label: 'OPEN MUSIC', href: '/music', icon: 'library_music' },
-	Studio: { label: 'WATCH CHANNEL', href: '/music', icon: 'play_circle' },
-	Message: { label: 'ABOUT evony', href: '/about', icon: 'person' },
-} as const;
-
-const getAction = (category: string) =>
-	(categoryActions as Record<string, { label: string; href: string; icon: string }>)[category] ?? {
-		label: 'READ NEWS',
-		href: '/news',
-		icon: 'arrow_forward',
-	};
-
-const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 ---
 
 <BaseLayout title="News" description="Latest updates from evony.">
@@ -62,7 +47,6 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 			<section class="news-list">
 				{
 					newsEntries.map((entry, index) => {
-						const action = getAction(entry.data.category);
 						return (
 							<article
 								id={`news-${entry.id}`}
@@ -74,15 +58,6 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 								<div class="news-entry-body">
 									<h2>{entry.data.title}</h2>
 									<p>{entry.data.summary}</p>
-									<a
-										href={action.href}
-										target={isExternal(action.href) ? '_blank' : undefined}
-										rel={isExternal(action.href) ? 'noreferrer' : undefined}
-										class="news-action"
-									>
-										{action.label}
-										<span class="material-symbols-outlined" aria-hidden="true">{action.icon}</span>
-									</a>
 								</div>
 							</article>
 						);
@@ -251,33 +226,6 @@ const isExternal = (href: string) => href.startsWith('http://') || href.startsWi
 		object-fit: cover;
 		filter: grayscale(1);
 		opacity: 0.58;
-	}
-
-	.news-action,
-	.news-secondary-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.22rem;
-		text-decoration: none;
-		text-transform: uppercase;
-		font-size: 0.58rem;
-		font-weight: 900;
-		letter-spacing: 0.07em;
-	}
-
-	.news-action {
-		margin-top: 1.15rem;
-		color: #17cfb0;
-	}
-
-	.news-secondary-link {
-		color: rgb(17 33 30 / 60%);
-	}
-
-	.news-link-row {
-		margin-top: 1.15rem;
-		display: flex;
-		gap: 0.85rem;
 	}
 
 	.news-pagination {
