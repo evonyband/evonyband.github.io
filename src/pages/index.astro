@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import UnifiedFooter from '../components/UnifiedFooter.astro';
+import artistImage from '../data/home/artist.jpg';
 import { siteProfile } from '../data/site';
 import { newsItems } from '../data/news';
 import { releaseEntries as releases } from '../data/releases';
 
-const heroImage = '/images/artist/evony-artist.svg';
+const heroImage = artistImage.src;
 
 const latestRelease = releases[0];
 
