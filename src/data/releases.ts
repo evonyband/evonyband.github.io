@@ -43,8 +43,8 @@ export const releaseItems: ReleaseItem[] = [
 			'メンバー加入後初となる1st EP。furtther paltonixからのリリース。',
 		cover: hazedCover.src,
 		catalog: 'EVNY-0002',
-		streamingUrl: 'https://www.youtube.com/results?search_query=evony+Hazed',
-		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+Hazed',
+		streamingUrl: 'https://friendship.lnk.to/Hazed_evony',
+		youtubeUrl: 'https://www.youtube.com/watch?v=7gQ8v8TCWkw',
 		published: true,
 	},
 	{
@@ -57,7 +57,7 @@ export const releaseItems: ReleaseItem[] = [
 		cover: jigowattCover.src,
 		catalog: 'EVNY-0001',
 		streamingUrl: 'https://friendship.lnk.to/Jigowatt',
-		youtubeUrl: 'https://www.youtube.com/results?search_query=evony+Jigowatt',
+		youtubeUrl: 'https://youtu.be/H2YeyXmGp64?si=dofuYbmicLQJhYpv',
 		published: true,
 	},
 ];
